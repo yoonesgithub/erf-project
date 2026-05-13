@@ -1,3 +1,5 @@
+// prime icon
+@import "primeicons/primeicons.css";
 // fonts
 @font-face {
   font-family: 'iran-sans';
@@ -15,6 +17,12 @@ input , textarea {
 }
 a {
   text-decoration: none;
+}
+button {
+  &:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+  }
 }
 // mixins
 @mixin lg {
@@ -153,6 +161,9 @@ a {
 .translate-midlle {
   transform: translate(-50%, -50%);
 }
+.overflow-auto {
+  overflow: auto;
+}
 // ===================================================
 // colors
 $blue1: #4EA7E3;
@@ -241,7 +252,9 @@ $sizes:(
     '45px': calc(45rem * $pxToRem),
     '50px': calc(50rem * $pxToRem),
     '55px': calc(55rem * $pxToRem),
+    '60px': calc(60rem * $pxToRem),
     '70px': calc(70rem * $pxToRem),
+    '80px': calc(80rem * $pxToRem),
     '100px': calc(100rem * $pxToRem),
     '400px': calc(400rem * $pxToRem),
     // percents

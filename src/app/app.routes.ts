@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AUTH_ROUTER_BASE_PATH, AUTH_ROUTER_FORGOT_PASSWORD_PATH, AUTH_ROUTER_LOGIN_PASSWORD_PATH,AUTH_ROUTER_LOGINOTP_PATH, AUTH_ROUTER_REGISTER_PATH } from './logic/constants/auth/auth-router.conts';
+import { DASHBOARD_ROUTER_BASE_PATH } from './logic/constants/dashboard/dashboard-routes.consts';
 
 export const routes: Routes = [
   {
@@ -30,6 +31,10 @@ export const routes: Routes = [
         pathMatch: 'full'
       }
     ]
+  },
+  {
+    path: DASHBOARD_ROUTER_BASE_PATH,
+    loadComponent: () => import('./ui/components/dashboard/dashboard-template/dashboard-template').then(c => c.DashboardTemplate)
   },
   {
     path: '',
