@@ -1,0 +1,27 @@
+<div class=" w-100">
+  <div class="relative">
+    <img src="media/svg/login/top-design.svg" class="absolute w-100 ">
+    <p class=" text-center">ورود به حساب کاربری</p>
+  </div>
+  <div class="margin-t-20px pad-x-70px">
+    <div class="w-100 flex flex-col items-center gp-10px ">
+      <label class="f-s-12px w-100" for="name">شماره تماس</label>
+      <input type="text" placeholder="شماره تماس" id="name" class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
+      <label class="f-s-12px w-100" for="password"> رمز عبور</label>
+      <input type="text" placeholder="رمز عبور" id="password" class="w-100 border-0 h-40px fs-12px rounded-15px text-light-gray-1 PH-light-gray-1 outline-0 text-center bg-dark-50  ">
+      <div class="flex w-100 gp-10px items-center" >
+        <p-checkbox  [binary]="true" />
+        <label for="checkbox" class="input-text-color f-s-12px pointer">مرا به خاطر بسپار</label>
+      </div>
+      <div class="w-100 h-1px bg-light-gray-2 margin-y-10px" ></div>
+      <a class="f-s-12px text-light-gray-1 pointer" [routerLink]="forgotPassword">رمز عبورم را فراموش کردم</a>
+      <a class="f-s-12px text-green-1 pointer" [routerLink]="registerRoute">ساخت حساب کاربری</a>
+      <button dir="ltr" class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer" type="submit"><img src="media/svg/login/teacup.svg" >ورود به سامانه</button>
+      <a [routerLink]="loginOtp" class="w-100  margin-t-10px border-0 flex items-center justify-center h-40px f-s-15px rounded-15px outline-0 text-center bg-dark-50 pointer">ورود با پیامک</a>
+      <div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

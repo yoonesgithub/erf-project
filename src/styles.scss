@@ -1,1 +1,459 @@
-/* You can add global styles to this file, and also import other style files */
+// fonts
+@font-face {
+  font-family: 'iran-sans';
+  src: url('/fonts/Iranian\ Sans.ttf');
+}
+// resets
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'iran-sans';
+}
+input , textarea {
+  outline: none !important;
+}
+a {
+  text-decoration: none;
+}
+// mixins
+@mixin lg {
+  @media  (min-width: 992px) {
+      @content
+  }
+};
+@mixin less-lg {
+  @media  (max-width: 991px) {
+    @content
+  }
+};
+@mixin xl {
+  @media  (min-width: 1200px) {
+      @content
+  }
+};
+@mixin xxl {
+  @media  (min-width: 1400px) {
+      @content
+  }
+};
+@mixin less-xxl {
+  @media  (max-width: 1399px) {
+      @content
+  }
+};
+@mixin xxxl {
+  @media  (min-width: 1800px) {
+    @content
+}
+};
+@mixin req($size) {
+    width: $size !important;
+    height: $size !important;
+  }
+// display
+// flex
+
+.flex {
+  display: flex;
+}
+.flex-row {
+  flex-direction: row;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.items-end {
+  align-items: end;
+}
+.justify-start {
+  justify-content: start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: end;
+}
+//======================================================
+.inline-block {
+  display: inline-block;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.d-none {
+  display: none;
+}
+// =======================================================
+// positions
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.fixed {
+  position: fixed;
+}
+.sticky {
+  position: sticky;
+}
+
+// =====================================================
+// utl
+.b {
+  border: 1px dashed red;
+}
+.border-solid {
+  border-style: solid;
+}
+.border-dashed {
+  border-style: dashed;
+}
+.list-unstyled {
+  list-style-type: none;
+}
+.vh-100 {
+  height: 100vh;
+}
+.vw {
+  width: 100vw;
+}
+.pointer {
+  cursor: pointer;
+}
+.text-center {
+  text-align: center;
+}
+.cover-img {
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+}
+.contain-img {
+    object-fit: contain;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+}
+.translate-midlle-x {
+  transform: translateX(-50%);
+}
+.translate-midlle-y {
+  transform: translateY(-50%);
+}
+.translate-midlle {
+  transform: translate(-50%, -50%);
+}
+// ===================================================
+// colors
+$blue1: #4EA7E3;
+$red1: #AF1C1C;
+$dark1: #131313;
+$dark50: #09090950;
+$white: #fff;
+$gray1: #3A3B3F;
+$light-gray1: #9B9B9B;
+$light-gray2: #3F3F3F;
+$green1: #4Fc82F;
+// map
+$colors: (
+  "trans": transparent,
+  "blue-1": $blue1,
+  "red-1": $red1,
+  "dark-1": $dark1,
+  "dark-50": $dark50,
+  "white": $white,
+  "gray-1": $gray1,
+  "light-gray-1": $light-gray1,
+  "light-gray-2": $light-gray2,
+  "green-1": $green1
+);
+// loop
+@each $name, $color in $colors {
+  .PH-#{$name} {
+        &::placeholder {
+            color: $color !important;
+        }
+    }
+  .text-#{$name} {
+    color: $color;
+  }
+  .hover-text-#{$name} {
+    &:hover {
+      color: $color !important;
+    }
+  }
+  .bg-#{$name} {
+    background: $color !important;
+  }
+  .hover-bg-#{$name} {
+    &:hover {
+      background: $color !important;
+    }
+  }
+  .border-#{$name} {
+    border-color: $color;
+  }
+  .hover-border-#{$name} {
+    &:hover {
+      border-color: $color !important;
+    }
+  }
+}
+.blue-gr-bg {
+  background: #0498F4;
+  background: linear-gradient(270deg, rgba(4, 152, 244, 1) 0%, rgba(0, 170, 226, 1) 100%);
+}
+// ===================================================================
+//sizes
+$pxToRem: 0.0625;
+$rems: ("_5": .05rem, "1": .1rem, "1_5": .15rem, "2": .2rem);
+$sizes:(
+    "0": 0px,
+    // in rems
+    '1px': calc(1rem * $pxToRem),
+    '2px': calc(2rem * $pxToRem),
+    '3px': calc(3rem * $pxToRem),
+    '4px': calc(4rem * $pxToRem),
+    '5px': calc(5rem * $pxToRem),
+    '6px': calc(6rem * $pxToRem),
+    '7px': calc(7rem * $pxToRem),
+    '8px': calc(8rem * $pxToRem),
+    '9px': calc(8rem * $pxToRem),
+    '10px': calc(10rem * $pxToRem),
+    '12px': calc(12rem * $pxToRem),
+    '15px': calc(15rem * $pxToRem),
+    '18px': calc(18rem * $pxToRem),
+    '20px': calc(20rem * $pxToRem),
+    '25px': calc(25rem * $pxToRem),
+    '30px': calc(30rem * $pxToRem),
+    '35px': calc(35rem * $pxToRem),
+    '40px': calc(40rem * $pxToRem),
+    '45px': calc(45rem * $pxToRem),
+    '50px': calc(50rem * $pxToRem),
+    '55px': calc(55rem * $pxToRem),
+    '70px': calc(70rem * $pxToRem),
+    '100px': calc(100rem * $pxToRem),
+    '400px': calc(400rem * $pxToRem),
+    // percents
+    '1': 1%,
+    '2': 2%,
+    '3': 3%,
+    '4': 4%,
+    '5': 5%,
+    '6': 6%,
+    '7': 7%,
+    '8': 8%,
+    '9': 9%,
+    '10': 10%,
+    '12_5': 12.5%,
+    '15': 15%,
+    '20': 20%,
+    '25': 25%,
+    '30': 30%,
+    '35': 35%,
+    '40': 40%,
+    '45': 45%,
+    '50': 50%,
+    '55': 55%,
+    '60': 60%,
+    '65': 65%,
+    '70': 70%,
+    '75': 75%,
+    '80': 80%,
+    '85': 85%,
+    '90': 90%,
+    '95': 95%,
+    '100': 100%,
+);
+@function get-size($key) {
+    @return map-get($sizes, $key);
+}
+@each $name, $s in $sizes {
+    .f-s-#{$name} {
+        font-size: $s !important;
+    }
+    .f-s-xl-#{$name} {
+        @include xl {
+            font-size: $s !important;
+        }
+    }
+    .f-s-xxl-#{$name} {
+        @include xxl {
+            font-size: $s !important;
+        }
+    }
+    .f-s-xxxl-#{$name} {
+        @include xxxl {
+            font-size: $s !important;
+        }
+    }
+    .rounded-#{$name} {
+        border-radius: $s;
+    }
+    .req-#{$name} {
+        @include req($s);
+    }
+    .vh--#{$name} {
+        height: calc(100vh - $s);
+    }
+    .xxl-vh--#{$name} {
+        @include xxl {
+            height: calc(100vh - $s) !important;
+        }
+    }
+    .less-xxl-min-vh--#{$name} {
+        @include less-xxl {
+            min-height: calc(100vh - $s);
+        }
+    }
+    .min-vh--#{$name} {
+        min-height: calc(100vh - $s);
+    }
+    .h-#{$name} {
+        height: $s;
+    }
+    .h-xl-#{$name} {
+        @include xl {
+            height: $s !important;
+        }
+    }
+    .h-xxl-#{$name} {
+        @include xxl {
+            height: $s !important;
+        }
+    }
+    .h-xxxl-#{$name} {
+        @include xxxl {
+            height: $s !important;
+        }
+    }
+    .max-h-#{$name} {
+        max-height: $s;
+    }
+    .min-h-#{$name} {
+        min-height: $s !important;
+    }
+    .vw--#{$name} {
+        width: calc(100vw - $s);
+    }
+    .min-w-#{$name} {
+        min-width: $s;
+    }
+    .w-#{$name} {
+        width: $s;
+    }
+    .w--#{$name} {
+        width: calc(100% - $s);
+    }
+    .min-w-#{$name} {
+        min-width: $s;
+    }
+    .max-w-#{$name} {
+        max-width: $s;
+    }
+    .max-w-lg-#{$name} {
+        @include lg {
+            max-width: $s !important;
+        }
+    }
+    .max-w-xl-#{$name} {
+        @include xl {
+            max-width: $s !important;
+        }
+    }
+    .max-w-xxl-#{$name} {
+        @include xxl {
+            max-width: $s !important;
+        }
+    }
+    .max-w-xxxl-#{$name} {
+        @include xxxl {
+            max-width: $s !important;
+        }
+    }
+    .gp-#{$name} {
+        gap: $s !important;
+    }
+    .pad-#{$name} {
+        padding: $s !important;
+    }
+    .pad-t-#{$name} {
+        padding-top: $s !important;
+    }
+    .pad-b-#{$name} {
+        padding-bottom: $s !important;
+    }
+    .pad-l-#{$name} {
+        padding-left: $s !important;
+    }
+    .pad-r-#{$name} {
+        padding-right: $s !important;
+    }
+    .pad-x-#{$name} {
+        padding-left: $s !important;
+        padding-right: $s !important;
+    }
+    .pad-y-#{$name} {
+        padding-top: $s !important;
+        padding-bottom: $s !important;
+    }
+    .margin-#{$name} {
+        margin: $s !important;
+    }
+    .margin-t-#{$name} {
+        margin-top: $s !important;
+    }
+    .cc-#{$name} {
+        margin-bottom: $s !important;
+    }
+    .margin-l-#{$name} {
+        margin-left: $s !important;
+    }
+    .margin-y-#{$name} {
+        margin-top: $s !important;
+        margin-bottom: $s !important;
+    }
+    .border-#{$name} {
+        border-width: $s;
+    }
+    .top-#{$name} {
+      top: $s
+    }
+    .left-#{$name} {
+      left: $s;
+    }
+    .right-#{$name} {
+      right: $s;
+    }
+    .bottom-#{$name} {
+      bottom: $s;
+    }
+}
+
+// TIMING
+$transitions: ("100": 100ms,"200": 200ms,"300": 300ms,"500": 500ms,"700": 700ms,"1000": 1s);
+@each $name, $t in $transitions {
+    .te-#{$name} {
+        transition: all $t ease;
+    }
+    .tl-#{$name} {
+        transition: all $t linear;
+    }
+}
+// Z-INDEX
+$ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,"10": 10,"100": 100, "900": 900, "800": 800, "1000": 1000, "1001": 1001, "2000": 2000, "3000": 3000, "10000": 10000, "20000": 20000);
+@each $name, $index in $ZIndex {
+  .z-#{$name} {
+    z-index: $index !important;
+  }
+}
