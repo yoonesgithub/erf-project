@@ -1,3 +1,19 @@
 <div class="pad-10px" >
-  <div class="h-60px bg-gray-1 w-100 rounded-4px" ></div>
+  <div class="h-60px pad-y-10px flex pad-x-20px justify-between bg-gray-2 w-100 rounded-4px" >
+    <div class="flex items-center gp-20px">
+      <img class="w-30px" src="media/png/global/main-logo.png" alt="">
+      <p class="text-white margin-b-0">NVAZEH</p>
+    </div>
+    <div class="flex gp-20px">
+      <div class="flex flex-col justify-between">
+        <p class="f-s-12px text-white">{{username()}}</p>
+        <p dir="ltr" class="f-s-10px text-light-gray-1">
+          {{userCode()}}
+        </p>
+      </div>
+      <div class="req-40px border-solid border-1px border-gray-1 rounded-circle overflow-hidden" >
+        <img [src]="userProfilePhoto() | apiUrl" class="cover-img" alt="">
+      </div>
+    </div>
+  </div>
 </div>

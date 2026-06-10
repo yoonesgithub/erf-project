@@ -1,0 +1,27 @@
+@import '../../../../../../styles.scss';
+.day-picker {
+  & > button {
+    font-size: .75rem;
+    background-color: #F3F3F3;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 2px;
+    &:hover {
+      border-color: $blue1 !important;
+      // background-color: $gray-11;
+      // color: $main-purple;
+    }
+  }
+  &.active {
+    & > button {
+      background-color: $blue1;
+      color: #fff;
+    }
+  }
+  aspect-ratio: 1/1;
+  width: 20%;
+  padding: .1rem;
+  @include lg {
+    width: 12.5%;
+  }
+}

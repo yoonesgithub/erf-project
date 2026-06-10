@@ -1,3 +1,15 @@
 <div class="vh--80px pad-10px" >
-  <div class="w-100 bg-gray-1 rounded-4px h-100" ></div>
+  <div class="w-100 rounded-4px h-100 flex flex-col gp-20px">
+    @for(item of sideBarLinks(); track $index) {
+      <a [routerLink]="[item.path]" routerLinkActive="active-link" class="d-flex  te-300 position-relative h-40px rounded-12px gp-12px items-center pad-5px">
+        <div class="position-absolute border-layout te-300 top-0 start-0 rounded-12px" ></div>
+        <div class="req-30px z-3 rounded-10px bg-dark-1 d-flex align-items-center justify-content-center" >
+          <img src="media/svg/dashboard/{{item.icon}}" alt="">
+        </div>
+        <p class="text-white z-3 f-s-12px mb-0" >
+          {{item.title}}
+        </p>
+      </a>
+    }
+  </div>
 </div>

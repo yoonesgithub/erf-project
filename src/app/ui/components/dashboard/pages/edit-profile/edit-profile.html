@@ -1,0 +1,128 @@
+<section class="w-100 pad-10px pad-md-20px pad-lg-30px">
+    <form [formGroup]="editProfileForm" class="w-100 b rounded-8px d-flex flex-column gp-30px border-1px border-solid border-gray-border pad-30px pad-l-xxl-50px">
+        <div class="d-flex flex-column flex-md-row align-items-md-center gp-30px">
+            <div class="req-110px d-flex align-items-center border-1px border-solid border-gray-border justify-content-center rounded-circle flex-shrink-0 position-relative">
+              @if(settingProfilePhoto()) {
+                  <i class="pi pi-spin pi-spinner text-blue f-s-20px" ></i>
+              } @else {
+                @if (profile().profileImageUrl || localUrl()) {
+                  <div class="w-100 h-100 rounded-circle overflow-hidden">
+                      <img  class="fit-img" [src]="localUrl() || profile().profileImageUrl" alt="">
+                  </div>
+                } @else {
+                  <i class="pi pi-user text-dark-gray f-s-20px" ></i>
+                }
+
+              }
+                <input (setFile)="setProfilePhoto($event)" accept="image/*" appFileSelector  [maxSizeMB]="5" [fileCategory]="'img'" id="profile-img" type="file" class="d-none" >
+                <label for="profile-img" class="bg-white rounded-circle d-flex align-items-center justify-content-center pointer border-1px border-solid border-gray-border req-35px position-absolute bottom-0 end-0">
+                    <img src="media/svg/dashboard/Pen.svg" alt="">
+                </label>
+            </div>
+            <p-floatlabel class="w-100" style="max-width: 24.625rem;" variant="on">
+                <input formControlName="nameFamily"  class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >نام و نام خانوادگی</label>
+            </p-floatlabel>
+            <p-floatlabel  class="w-100 birthday-cnt position-relative" variant="on">
+                <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
+                    <img class="pointer" (click)="showDatepicker.set(true)" src="media/svg/dashboard/Calendar.svg" alt="">
+                </div>
+                <input readonly formControlName="tarikhTavalodPersian" dir="ltr" class="w-100 h-50px f-s-12px pad-l-40px" pInputText autocomplete="off" />
+                <label class="f-s-12px" >تاریخ تولد</label>
+            </p-floatlabel>
+        </div>
+        <div class="d-flex align-items-center margin-t-20px gp-10px">
+            <p class="m-0 f-s-12px text-dark-gray flex-shrink-0">اطلاعات کاربری</p>
+            <div class="w-100 h-1px bg-gray-8 rounded-pill" ></div>
+        </div>
+        <div class="d-flex flex-column flex-md-row align-items-md-center gp-30px" >
+              <p-floatlabel class="w-100 w-md-50" style="max-width: 29.75rem;" variant="on">
+                <input formControlName="phoneNumber"  class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >شماره تماس</label>
+            </p-floatlabel>
+              <p-floatlabel class="w-100 w-md-50" style="max-width: 29.75rem;" variant="on">
+                <input formControlName="email" class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >ایمیل</label>
+            </p-floatlabel>
+        </div>
+        <div class="d-flex align-items-center margin-t-20px gp-10px">
+            <p class="m-0 f-s-12px text-dark-gray flex-shrink-0">اطلاعات امنیتی</p>
+            <div class="w-100 h-1px bg-gray-8 rounded-pill" ></div>
+        </div>
+        <form [formGroup]="changePasswordForm" class="password-cnt gp-30px" >
+              <p-floatlabel style="max-width: 18.9rem;" class="position-relative w-100" variant="on">
+                 <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
+                <i  [appTogglePassword]="currentPassInput" class="text-dark-gray pi pi-eye-slash pointer hover-text-blue te-100"></i>
+                </div>
+                <input formControlName="currentPassword" #currentPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >رمز عبور فعلی</label>
+            </p-floatlabel>
+              <p-floatlabel style="max-width: 18.9rem;" class="position-relative w-100" variant="on">
+                 <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
+                <i  [appTogglePassword]="newPassInput" class="text-dark-gray pi pi-eye-slash pointer hover-text-blue te-100"></i>
+                </div>
+                <input formControlName="newPassword" #newPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >رمز عبور جدید</label>
+            </p-floatlabel>
+              <p-floatlabel style="max-width: 18.9rem;" class="position-relative w-100" variant="on">
+                 <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
+                <i  [appTogglePassword]="tekrarnewPassInput" class="text-dark-gray pi pi-eye-slash pointer hover-text-blue te-100"></i>
+                </div>
+                <input formControlName="confirmNewPassword" #tekrarnewPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >تکرار رمزعبور جدید</label>
+            </p-floatlabel>
+            <button (click)="changePassword()" [disabled]="!changePasswordForm.valid || changePasswordLoading()" class="h-50px w-100 border-solid border-1px border-blue text-blue f-s-12px rounded-8px bg-transparent" style="max-width: 11rem;" >
+              @if(changePasswordLoading()) {
+                <i class="pi pi-spin pi-spinner" ></i>
+              } @else {
+                تغییر رمز عبور
+              }
+            </button>
+
+        </form>
+           <div class="d-flex align-items-center margin-t-20px gp-10px">
+            <p class="m-0 f-s-12px text-dark-gray flex-shrink-0">تنظیمات اعلان ها</p>
+            <div class="w-100 h-1px bg-gray-8 rounded-pill" ></div>
+        </div>
+        <div class="w-100 d-flex flex-column gp-30px">
+            <div class="d-flex flex-column flex-md-row align-items-md-center gp-12px">
+                <div class="d-flex align-items-center gp-12px">
+                    <img src="media/svg/dashboard/edit-profile/mail-notif.svg" alt="">
+                    <div style="max-width: 18.125rem" class="d-flex flex-column f-s-12px gp-8px">
+                        <p class="text-dark-gray m-0">ایمیل</p>
+                        <p class="m-0 d-none d-md-block">دریافت تمامی اعلانات مربوط به پلتفرم از طریق ایمیل</p>
+                    </div>
+                </div>
+                <p style="line-height: 2;" class="m-0 f-s-12px w-80 d-md-none">دریافت تمامی اعلانات مربوط به پلتفرم از طریق ایمیل</p>
+                <div class="pad-r-md-90px d-flex justify-content-end pad-t-10px">
+                    <p-toggleswitch formControlName="is_Giv_Email" />
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-md-row align-items-md-center gp-12px">
+                <div class="d-flex align-items-center gp-12px">
+                    <img src="media/svg/dashboard/edit-profile/sms-notif.svg" alt="">
+                    <div style="max-width: 18.125rem" class="d-flex flex-column f-s-12px gp-8px">
+                        <p class="text-dark-gray m-0">پیامک</p>
+                        <p class="m-0 d-none d-md-block">دریافت تمامی اعلانات مربوط به پلتفرم از طریق پیامک</p>
+                    </div>
+                </div>
+                <p style="line-height: 2;" class="m-0 f-s-12px w-80 d-md-none">دریافت تمامی اعلانات مربوط به پلتفرم از طریق پیامک</p>
+                <div class="pad-r-md-90px d-flex justify-content-end pad-t-10px">
+                    <p-toggleswitch formControlName="is_Giv_SMS" />
+                </div>
+            </div>
+            <div class="w-100 d-flex justify-content-end">
+                  <button [disabled]="!editProfileForm.valid || editProfileForm.pristine || edittingUserInformations()" (click)="editUserInformations()" class="h-50px w-100 w-md-218px bg-blue text-white f-s-12px rounded-8px" >
+                    @if(edittingUserInformations()) {
+                      <i class="pi pi-spin pi-spinner" ></i>
+                    } @else {
+                      ذخیره تغییرات
+                    }
+            </button>
+            </div>
+        </div>
+    </form>
+    @if (showDatepicker()) {
+        <app-date-picker @fade300ms (close)="showDatepicker.set(false)" (emitValue)="setTarikhTavalod($event)" class="z-1000" ></app-date-picker>
+    }
+</section>

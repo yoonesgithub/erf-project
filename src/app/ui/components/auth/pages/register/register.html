@@ -4,51 +4,87 @@
         <p class=" text-center"> ثبت نام </p>
     </div>
 
+    @switch (step()) {
+      @case(1) {
+        <form (ngSubmit)="register()" [formGroup]="form" class="margin-t-20px pad-x-70px">
+            <div class="w-100 flex flex-col items-center gp-10px ">
+                <label  class="f-s-12px w-100" > نام و نام خانوادگی</label>
+                <input formControlName="name_Family" type="text" placeholder="نام خانوادگی"
+                    class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
+                <label class="f-s-12px w-100" > ایمیل</label>
+                <input formControlName="email" type="text" placeholder=" ایمیل"
+                    class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
+                <label class="f-s-12px w-100" > شماره تماس</label>
+                <input maxlength="11" formControlName="phone" type="text" placeholder=" 09---"
+                    class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
 
-    <form (ngSubmit)="register()" [formGroup]="form" class="margin-t-20px pad-x-70px">
-        <div class="w-100 flex flex-col items-center gp-10px ">
-            <label  class="f-s-12px w-100" > نام و نام خانوادگی</label>
-            <input formControlName="name_Family" type="text" placeholder="نام خانوادگی"
-                class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
-            <label class="f-s-12px w-100" > ایمیل</label>
-            <input formControlName="email" type="text" placeholder=" ایمیل"
-                class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
-            <label class="f-s-12px w-100" > شماره تماس</label>
-            <input maxlength="11" formControlName="phone" type="text" placeholder=" 09---"
-                class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
+                <div class="flex gp-5px">
 
-            <div class="flex gp-5px">
+                    <div class="w-50 flex flex-col gp-10px">
+                        <label class="f-s-12px w-100" for="password"> رمز عبور</label>
+                        <input formControlName="password" type="text" placeholder="رمز عبور" id="password"
+                            class="w-100 border-0 h-40px fs-12px rounded-15px text-light-gray-1 PH-light-gray-1 outline-0 text-center bg-dark-50  ">
+                    </div>
+                    <div class="w-50 flex flex-col gp-10px">
+                        <label class="f-s-12px w-100" for="password"> تکرار رمز عبور </label>
+                        <input formControlName="confirmPassword" type="text" placeholder="تکرار رمز عبور" id="password"
+                            class="w-100 border-0 h-40px fs-12px rounded-15px text-light-gray-1 PH-light-gray-1 outline-0 text-center bg-dark-50  ">
+                    </div>
 
-                <div class="w-50 flex flex-col gp-10px">
-                    <label class="f-s-12px w-100" for="password"> رمز عبور</label>
-                    <input formControlName="password" type="text" placeholder="رمز عبور" id="password"
-                        class="w-100 border-0 h-40px fs-12px rounded-15px text-light-gray-1 PH-light-gray-1 outline-0 text-center bg-dark-50  ">
                 </div>
-                <div class="w-50 flex flex-col gp-10px">
-                    <label class="f-s-12px w-100" for="password"> تکرار رمز عبور </label>
-                    <input formControlName="confirmPassword" type="text" placeholder="تکرار رمز عبور" id="password"
-                        class="w-100 border-0 h-40px fs-12px rounded-15px text-light-gray-1 PH-light-gray-1 outline-0 text-center bg-dark-50  ">
+
+                <div class="w-100 h-1px bg-light-gray-2 margin-y-10px"></div>
+                <a class="f-s-12px text-green-1 pointer" [routerLink]="loginRoute">ورود به حساب کاربری</a>
+                <button
+                    [disabled]="form.invalid || loading()"
+                    dir="ltr"
+                    class="flex items-center text-white justify-center gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
+                    type="submit">
+                    @if (loading()) {
+                    <i class="pi pi-spin pi-spinner" ></i>
+
+                    } @else {
+                      <img src="media/svg/login/teacup.svg">
+                      ثبت نام
+                    }
+                  </button>
+                <div>
+
                 </div>
 
             </div>
+        </form>
+      }
+      @case(2) {
+            <form (ngSubmit)="verifyOtpCode()" [formGroup]="formVer" class="w-100 flex flex-col items-center gp-10px margin-t-20px pad-x-70px">
+                <label class="f-s-12px w-100 text-white" for="name">کد ارسال شده</label>
+                <p class="w-100 f-s-10px text-white" >
+                    کد یکبار مصرف به شماره
+                    <br>
+                    {{phoneNumber.value}}
+                    ارسال شد
+                    <button (click)="step.set(1)" class="flex f-s-10px items-center gp-5px text-blue-1 bg-trans border-0 pointer" >
+                        <i class="pi pi-pencil" ></i>
+                        ویرایش
+                    </button>
+                </p>
+                <p-input-otp dir="ltr" formControlName="code" [length]="5" ></p-input-otp>
+                <button (click)="step.set(1)" class="flex f-s-10px items-center gp-5px text-blue-1 bg-trans border-0 pointer">
+                    <i class="pi pi-pencil"></i>
+                    ارسال مجدد کد
+                </button>
+                <button [disabled]="formVer.invalid || verLoading() || form.invalid" dir="ltr"
+                    class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 text-white h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
+                    type="submit">
 
-            <div class="w-100 h-1px bg-light-gray-2 margin-y-10px"></div>
-            <a class="f-s-12px text-green-1 pointer" [routerLink]="loginRoute">ورود به حساب کاربری</a>
-            <button
-                [disabled]="form.invalid || loading()"
-                dir="ltr"
-                class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
-                type="submit"><img src="media/svg/login/teacup.svg">
-                @if (loading()) {
-                  <i class="pi pi-spin p-spinner" ></i>
-                } @else {
-                  ثبت نام 
-                }
-              </button>
-            <div>
-
-            </div>
-
-        </div>
-    </form>
+                    @if(verLoading()) {
+                      <i class="pi pi-spin pi-spinner" ></i>
+                    } @else {
+                      <img src="media/svg/login/teacup.svg">
+                      تائید شماره تماس
+                    }
+                </button>
+              </form>
+      }
+    }
 </div>

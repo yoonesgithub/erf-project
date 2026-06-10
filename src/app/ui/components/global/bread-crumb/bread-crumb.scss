@@ -1,0 +1,17 @@
+@import '../../../../../styles.scss';
+li {
+    &:first-child {
+        & a {
+            color: $blue1 !important;
+        }
+    }
+    &:not(:last-child) {
+    & a {
+             &::after {
+        content: '.';
+        color: $light-gray1;
+        margin-right: 2px;
+    }
+        }
+    }
+}

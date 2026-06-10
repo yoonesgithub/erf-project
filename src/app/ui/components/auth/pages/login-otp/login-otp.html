@@ -1,51 +1,62 @@
 <div class=" w-100">
     <div class="relative">
         <img src="media/svg/login/top-design.svg" class="absolute w-100 ">
-        <p class=" text-center">ورود  با کد یکبار مصرف</p>
+        <p class=" text-center text-white">ورود  با کد یکبار مصرف</p>
     </div>
 
 
-<div class="margin-t-20px pad-x-70px">
-    <div class="w-100 flex flex-col items-center gp-10px ">
+<div class="margin-t-20px pad-x-70px flex flex-col items-center gp-10px">
         @switch (step()) {
             @case(1) {
-                <label class="f-s-12px w-100" for="name">شماره تماس</label>
-                <input type="text" placeholder="شماره تماس" id="name"
+              <form (ngSubmit)="requestOtpCode()" [formGroup]="formReq" class="w-100 flex flex-col items-center gp-10px">
+                <label class="f-s-12px w-100 text-white" for="name">شماره تماس</label>
+                <input formControlName="phoneNumber" type="text" placeholder="شماره تماس" id="name"
                     class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
-                
-                <button dir="ltr" (click)="step.set(2)"
-                    class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
-                    type="submit"><img src="media/svg/login/teacup.svg"> 
-                    دریافت کد 
+
+                <button [disabled]="formReq.invalid || reqLoading()" dir="ltr"
+                    class="flex items-center justify-center text-white gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
+                    type="submit">
+                    @if(reqLoading()) {
+                      <i class="pi pi-spin pi-spinner" ></i>
+                    } @else {
+                      <img src="media/svg/login/teacup.svg">
+                      دریافت کد
+                    }
                 </button>
+              </form>
             }
             @case(2) {
-                <label class="f-s-12px w-100" for="name">کد ارسال شده</label>
-                <p class="w-100 f-s-10px" >
-                    کد یکبار مصرف به شماره 
+              <form (ngSubmit)="verifyOtpCode()" [formGroup]="formVer" class="w-100 flex flex-col items-center gp-10px">
+                <label class="f-s-12px w-100 text-white" for="name">کد ارسال شده</label>
+                <p class="w-100 f-s-10px text-white" >
+                    کد یکبار مصرف به شماره
                     <br>
-                    09397322478
+                    {{phoneNumber.value}}
                     ارسال شد
                     <button (click)="step.set(1)" class="flex f-s-10px items-center gp-5px text-blue-1 bg-trans border-0 pointer" >
                         <i class="pi pi-pencil" ></i>
                         ویرایش
                     </button>
-                </p> 
-                <p-input-otp [length]="5" ></p-input-otp>
+                </p>
+                <p-input-otp dir="ltr" formControlName="code" [length]="5" ></p-input-otp>
                 <button (click)="step.set(1)" class="flex f-s-10px items-center gp-5px text-blue-1 bg-trans border-0 pointer">
                     <i class="pi pi-pencil"></i>
                     ارسال مجدد کد
                 </button>
-                <button dir="ltr" 
-                    class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
-                    type="submit"><img src="media/svg/login/teacup.svg">
-                     ورود
+                <button [disabled]="formVer.invalid || verLoading() || formReq.invalid" dir="ltr"
+                    class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 text-white h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
+                    type="submit">
+
+                    @if(verLoading()) {
+                      <i class="pi pi-spin pi-spinner" ></i>
+                    } @else {
+                      <img src="media/svg/login/teacup.svg">
+                      ورود
+                    }
                 </button>
+              </form>
             }
         }
-
-    </div>
 </div>
 </div>
 
-        

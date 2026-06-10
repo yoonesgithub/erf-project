@@ -1,3 +1,4 @@
+@use "bootstrap/scss/bootstrap";
 // prime icon
 @import "primeicons/primeicons.css";
 // fonts
@@ -19,12 +20,37 @@ a {
   text-decoration: none;
 }
 button {
+  border: 0;
+  transition: all 300ms ease;
+  &:active {
+    transform: scale(.99);
+  }
   &:disabled {
     opacity: .7;
     cursor: not-allowed;
   }
 }
 // mixins
+@mixin sm {
+  @media  (min-width: 576px) {
+      @content
+  }
+};
+@mixin less-sm {
+  @media  (max-width: 575px) {
+      @content
+  }
+};
+@mixin md {
+  @media  (min-width: 768px) {
+      @content
+  }
+};
+@mixin less-md {
+  @media  (max-width: 767px) {
+      @content
+  }
+};
 @mixin lg {
   @media  (min-width: 992px) {
       @content
@@ -52,6 +78,11 @@ button {
 };
 @mixin xxxl {
   @media  (min-width: 1800px) {
+    @content
+}
+};
+@mixin less-xxxl {
+  @media  (max-width: 1799px) {
     @content
 }
 };
@@ -89,6 +120,9 @@ button {
 .justify-end {
   justify-content: end;
 }
+.justify-between {
+  justify-content: space-between;
+}
 //======================================================
 .inline-block {
   display: inline-block;
@@ -98,6 +132,13 @@ button {
 }
 .d-none {
   display: none;
+}
+// grid
+.grid {
+  display: grid;
+}
+.g-col-4 {
+  grid-template-columns: repeat(4, 1fr);
 }
 // =======================================================
 // positions
@@ -116,6 +157,9 @@ button {
 
 // =====================================================
 // utl
+.rounded-circle {
+  border-radius: 50%;
+}
 .b {
   border: 1px dashed red;
 }
@@ -164,6 +208,9 @@ button {
 .overflow-auto {
   overflow: auto;
 }
+.overflow-hidden {
+  overflow: hidden;
+}
 // ===================================================
 // colors
 $blue1: #4EA7E3;
@@ -172,21 +219,28 @@ $dark1: #131313;
 $dark50: #09090950;
 $white: #fff;
 $gray1: #3A3B3F;
+$gray2: #15191A;
 $light-gray1: #9B9B9B;
 $light-gray2: #3F3F3F;
 $green1: #4Fc82F;
+$red: #BB1C24;
+$green: #4CAF50;
 // map
 $colors: (
+  "black": #000,
   "trans": transparent,
   "blue-1": $blue1,
   "red-1": $red1,
+  "red": $red,
   "dark-1": $dark1,
   "dark-50": $dark50,
   "white": $white,
   "gray-1": $gray1,
+  "gray-2": $gray2,
   "light-gray-1": $light-gray1,
   "light-gray-2": $light-gray2,
-  "green-1": $green1
+  "green-1": $green1,
+  "green": $green,
 );
 // loop
 @each $name, $color in $colors {
@@ -224,6 +278,10 @@ $colors: (
   background: #0498F4;
   background: linear-gradient(270deg, rgba(4, 152, 244, 1) 0%, rgba(0, 170, 226, 1) 100%);
 }
+.blue-gr-bg-2 {
+  background: #0A41B4;
+  background: linear-gradient(270deg, rgba(10, 65, 180, 1) 0%, rgba(36, 164, 224, 1) 100%);
+}
 // ===================================================================
 //sizes
 $pxToRem: 0.0625;
@@ -235,29 +293,59 @@ $sizes:(
     '2px': calc(2rem * $pxToRem),
     '3px': calc(3rem * $pxToRem),
     '4px': calc(4rem * $pxToRem),
+    '4_5px': calc(4.5rem * $pxToRem),
     '5px': calc(5rem * $pxToRem),
     '6px': calc(6rem * $pxToRem),
+    '6_5px': calc(6.5rem * $pxToRem),
     '7px': calc(7rem * $pxToRem),
     '8px': calc(8rem * $pxToRem),
     '9px': calc(8rem * $pxToRem),
     '10px': calc(10rem * $pxToRem),
     '12px': calc(12rem * $pxToRem),
+    '13px': calc(13rem * $pxToRem),
+    '14px': calc(14rem * $pxToRem),
+    '16px': calc(16rem * $pxToRem),
     '15px': calc(15rem * $pxToRem),
+    '17px': calc(17rem * $pxToRem),
     '18px': calc(18rem * $pxToRem),
     '20px': calc(20rem * $pxToRem),
+    '22px': calc(22rem * $pxToRem),
+    '24px': calc(24rem * $pxToRem),
     '25px': calc(25rem * $pxToRem),
+    '29px': calc(29rem * $pxToRem),
     '30px': calc(30rem * $pxToRem),
     '35px': calc(35rem * $pxToRem),
     '40px': calc(40rem * $pxToRem),
     '45px': calc(45rem * $pxToRem),
     '50px': calc(50rem * $pxToRem),
-    '55px': calc(55rem * $pxToRem),
+    '53px': calc(53rem * $pxToRem),
+    '55px': calc(56rem * $pxToRem),
     '60px': calc(60rem * $pxToRem),
+    '65px': calc(65rem * $pxToRem),
     '70px': calc(70rem * $pxToRem),
+    '75px': calc(75rem * $pxToRem),
     '80px': calc(80rem * $pxToRem),
+    '84px': calc(84rem * $pxToRem),
+    '90px': calc(90rem * $pxToRem),
     '100px': calc(100rem * $pxToRem),
+    '110px': calc(110rem * $pxToRem),
+    '120px': calc(120rem * $pxToRem),
+    '157px': calc(157rem * $pxToRem),
+    '218px': calc(218rem * $pxToRem),
+    '280px': calc(280rem * $pxToRem),
     '400px': calc(400rem * $pxToRem),
-    // percents
+    '540px': calc(540rem * $pxToRem),
+    '580px': calc(580rem * $pxToRem),
+    '650px': calc(650rem * $pxToRem),
+    '660px': calc(660rem * $pxToRem),
+    '700px': calc(700rem * $pxToRem),
+    '750px': calc(750rem * $pxToRem),
+    '746px': calc(746rem * $pxToRem),
+    '900px': calc(900rem * $pxToRem),
+    '959px': calc(959rem * $pxToRem),
+    '1024px': calc(1024rem * $pxToRem),
+);
+$percents: (
     '1': 1%,
     '2': 2%,
     '3': 3%,
@@ -268,12 +356,14 @@ $sizes:(
     '8': 8%,
     '9': 9%,
     '10': 10%,
-    '12_5': 12.5%,
+    '12': 12%,
     '15': 15%,
     '20': 20%,
     '25': 25%,
     '30': 30%,
+    '33': 33.33%,
     '35': 35%,
+    '38': 38%,
     '40': 40%,
     '45': 45%,
     '50': 50%,
@@ -281,6 +371,7 @@ $sizes:(
     '60': 60%,
     '65': 65%,
     '70': 70%,
+    '73': 73%,
     '75': 75%,
     '80': 80%,
     '85': 85%,
@@ -288,31 +379,779 @@ $sizes:(
     '95': 95%,
     '100': 100%,
 );
+$font-sizes: (
+  '5px': calc(5rem * $pxToRem),
+   '7px': calc(7rem * $pxToRem),
+   '8px': calc(8rem * $pxToRem),
+    '9px': calc(8rem * $pxToRem),
+    '10px': calc(10rem * $pxToRem),
+    '12px': calc(12rem * $pxToRem),
+    '13px': calc(13rem * $pxToRem),
+    '14px': calc(14rem * $pxToRem),
+    '16px': calc(16rem * $pxToRem),
+    '15px': calc(15rem * $pxToRem),
+);
+$gaps: (
+  "0": 0px,
+  '2px': calc(2rem * $pxToRem),
+  '4px': calc(4rem * $pxToRem),
+  '5px': calc(5rem * $pxToRem),
+  '6px': calc(6rem * $pxToRem),
+  '8px': calc(8rem * $pxToRem),
+  '10px': calc(10rem * $pxToRem),
+  '12px': calc(12rem * $pxToRem),
+  '15px': calc(15rem * $pxToRem),
+  '16px': calc(16rem * $pxToRem),
+  '18px': calc(18rem * $pxToRem),
+  '20px': calc(20rem * $pxToRem),
+  '30px': calc(30rem * $pxToRem),
+  '35px': calc(35rem * $pxToRem),
+  '24px': calc(24rem * $pxToRem),
+  '40px': calc(40rem * $pxToRem),
+  '45px': calc(45rem * $pxToRem),
+  '50px': calc(50rem * $pxToRem),
+  '70px': calc(70rem * $pxToRem),
+);
+$radius: (
+   '0': 0px,
+   '4px': calc(4rem * $pxToRem),
+   '8px': calc(8rem * $pxToRem),
+   '10px': calc(10rem * $pxToRem),
+   '12px': calc(12rem * $pxToRem),
+   '15px': calc(15rem * $pxToRem),
+   '16px': calc(16rem * $pxToRem),
+   '20px': calc(20rem * $pxToRem),
+   '30px': calc(30rem * $pxToRem),
+);
+$borders: (
+  '0': 0px,
+  '1px': calc(1rem * $pxToRem),
+  '2px': calc(2rem * $pxToRem),
+  '4px': calc(4rem * $pxToRem),
+);
+$padding-margins: (
+   "0": 0px,
+    // in rems
+    '1px': calc(1rem * $pxToRem),
+    '2px': calc(2rem * $pxToRem),
+    '3px': calc(3rem * $pxToRem),
+    '4px': calc(4rem * $pxToRem),
+    '4_5px': calc(4.5rem * $pxToRem),
+    '5px': calc(5rem * $pxToRem),
+    '6px': calc(6rem * $pxToRem),
+    '6_5px': calc(6.5rem * $pxToRem),
+    '7px': calc(7rem * $pxToRem),
+    '8px': calc(8rem * $pxToRem),
+    '9px': calc(8rem * $pxToRem),
+    '10px': calc(10rem * $pxToRem),
+    '12px': calc(12rem * $pxToRem),
+    '13px': calc(13rem * $pxToRem),
+    '14px': calc(14rem * $pxToRem),
+    '16px': calc(16rem * $pxToRem),
+    '15px': calc(15rem * $pxToRem),
+    '17px': calc(17rem * $pxToRem),
+    '18px': calc(18rem * $pxToRem),
+    '20px': calc(20rem * $pxToRem),
+    '22px': calc(22rem * $pxToRem),
+    '24px': calc(24rem * $pxToRem),
+    '25px': calc(25rem * $pxToRem),
+    '29px': calc(29rem * $pxToRem),
+    '30px': calc(30rem * $pxToRem),
+    '35px': calc(35rem * $pxToRem),
+    '40px': calc(40rem * $pxToRem),
+    '45px': calc(45rem * $pxToRem),
+    '50px': calc(50rem * $pxToRem),
+    '53px': calc(53rem * $pxToRem),
+    '55px': calc(56rem * $pxToRem),
+    '60px': calc(60rem * $pxToRem),
+    '65px': calc(65rem * $pxToRem),
+    '70px': calc(70rem * $pxToRem),
+    '75px': calc(75rem * $pxToRem),
+    '84px': calc(84rem * $pxToRem),
+    '90px': calc(90rem * $pxToRem),
+    '100px': calc(100rem * $pxToRem),
+);
+@each $name , $s in $padding-margins {
+  .pad-#{$name} {
+        padding: $s !important;
+    }
+    .pad-sm-#{$name} {
+        @include sm {
+            padding: $s !important;
+        }
+    }
+    .pad-md-#{$name} {
+        @include md {
+            padding: $s !important;
+        }
+    }
+    .pad-lg-#{$name} {
+        @include lg {
+            padding: $s !important;
+        }
+    }
+    .pad-xl-#{$name} {
+        @include xl {
+            padding: $s !important;
+        }
+    }
+    .pad-xxl-#{$name} {
+        @include xxl {
+            padding: $s !important;
+        }
+    }
+    .pad-xxxl-#{$name} {
+        @include xxxl {
+            padding: $s !important;
+        }
+    }
+    .pad-t-#{$name} {
+        padding-top: $s !important;
+    }
+    .pad-t-sm-#{$name} {
+        @include sm {
+            padding-top: $s !important;
+        }
+    }
+    .pad-t-md-#{$name} {
+        @include md {
+            padding-top: $s !important;
+        }
+    }
+    .pad-t-lg-#{$name} {
+        @include lg {
+            padding-top: $s !important;
+        }
+    }
+    .pad-t-xl-#{$name} {
+        @include xl {
+            padding-top: $s !important;
+        }
+    }
+    .pad-t-xxl-#{$name} {
+        @include xxl {
+            padding-top: $s !important;
+        }
+    }
+    .pad-t-xxxl-#{$name} {
+        @include xxxl {
+            padding-top: $s !important;
+        }
+    }
+    .pad-b-#{$name} {
+        padding-bottom: $s !important;
+    }
+    .pad-b-sm-#{$name} {
+        @include sm {
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-b-md-#{$name} {
+        @include md {
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-b-lg-#{$name} {
+        @include lg {
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-b-xl-#{$name} {
+        @include xl {
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-b-xxl-#{$name} {
+        @include xxl {
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-b-xxxl-#{$name} {
+        @include xxxl {
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-l-#{$name} {
+        padding-left: $s !important;
+    }
+    .pad-l-sm-#{$name} {
+        @include sm {
+            padding-left: $s !important;
+        }
+    }
+    .pad-l-md-#{$name} {
+        @include md {
+            padding-left: $s !important;
+        }
+    }
+    .pad-l-lg-#{$name} {
+        @include lg {
+            padding-left: $s !important;
+        }
+    }
+    .pad-l-xl-#{$name} {
+        @include xl {
+            padding-left: $s !important;
+        }
+    }
+    .pad-l-xxl-#{$name} {
+        @include xxl {
+            padding-left: $s !important;
+        }
+    }
+    .pad-l-xxxl-#{$name} {
+        @include xxxl {
+            padding-left: $s !important;
+        }
+    }
+    .pad-r-#{$name} {
+        padding-right: $s !important;
+    }
+    .pad-r-sm-#{$name} {
+        @include sm {
+            padding-right: $s !important;
+        }
+    }
+    .pad-r-md-#{$name} {
+        @include md {
+            padding-right: $s !important;
+        }
+    }
+    .pad-r-lg-#{$name} {
+        @include lg {
+            padding-right: $s !important;
+        }
+    }
+    .pad-r-xl-#{$name} {
+        @include xl {
+            padding-right: $s !important;
+        }
+    }
+    .pad-r-xxl-#{$name} {
+        @include xxl {
+            padding-right: $s !important;
+        }
+    }
+    .pad-r-xxxl-#{$name} {
+        @include xxxl {
+            padding-right: $s !important;
+        }
+    }
+    .pad-x-#{$name} {
+        padding-left: $s !important;
+        padding-right: $s !important;
+    }
+    .pad-x-sm-#{$name} {
+        @include sm {
+            padding-left: $s !important;
+            padding-right: $s !important;
+        }
+    }
+    .pad-x-md-#{$name} {
+        @include md {
+            padding-left: $s !important;
+            padding-right: $s !important;
+        }
+    }
+    .pad-x-lg-#{$name} {
+        @include lg {
+            padding-left: $s !important;
+            padding-right: $s !important;
+        }
+    }
+    .pad-x-xl-#{$name} {
+        @include xl {
+            padding-left: $s !important;
+            padding-right: $s !important;
+        }
+    }
+    .pad-x-xxl-#{$name} {
+        @include xxl {
+            padding-left: $s !important;
+            padding-right: $s !important;
+        }
+    }
+    .pad-x-xxxl-#{$name} {
+        @include xxxl {
+            padding-left: $s !important;
+            padding-right: $s !important;
+        }
+    }
+    .pad-y-#{$name} {
+        padding-top: $s !important;
+        padding-bottom: $s !important;
+    }
+    .pad-y-sm-#{$name} {
+        @include sm {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-y-md-#{$name} {
+        @include md {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-y-less-md-#{$name} {
+        @include less-md {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-y-lg-#{$name} {
+        @include lg {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-y-xl-#{$name} {
+        @include xl {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-y-xxl-#{$name} {
+        @include xxl {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .pad-y-xxxl-#{$name} {
+        @include xxxl {
+            padding-top: $s !important;
+            padding-bottom: $s !important;
+        }
+    }
+    .margin-#{$name} {
+        margin: $s !important;
+    }
+    .margin-sm-#{$name} {
+        @include sm {
+            margin: $s !important;
+        }
+    }
+    .margin-md-#{$name} {
+        @include md {
+            margin: $s !important;
+        }
+    }
+    .margin-lg-#{$name} {
+        @include lg {
+            margin: $s !important;
+        }
+    }
+    .margin-xl-#{$name} {
+        @include xl {
+            margin: $s !important;
+        }
+    }
+    .margin-xxl-#{$name} {
+        @include xxl {
+            margin: $s !important;
+        }
+    }
+    .margin-xxxl-#{$name} {
+        @include xxxl {
+            margin: $s !important;
+        }
+    }
+    .margin-t-#{$name} {
+        margin-top: $s !important;
+    }
+    .margin-t-sm-#{$name} {
+        @include sm {
+            margin-top: $s !important;
+        }
+    }
+    .margin-t-md-#{$name} {
+        @include md {
+            margin-top: $s !important;
+        }
+    }
+    .margin-t-lg-#{$name} {
+        @include lg {
+            margin-top: $s !important;
+        }
+    }
+    .margin-t-xl-#{$name} {
+        @include xl {
+            margin-top: $s !important;
+        }
+    }
+    .margin-t-xxl-#{$name} {
+        @include xxl {
+            margin-top: $s !important;
+        }
+    }
+    .margin-t-xxxl-#{$name} {
+        @include xxxl {
+            margin-top: $s !important;
+        }
+    }
+    .margin-t--#{$name} {
+        margin-top: -$s !important;
+    }
+    .margin-b-#{$name} {
+        margin-bottom: $s !important;
+    }
+    .margin-b-sm-#{$name} {
+        @include sm {
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-b-md-#{$name} {
+        @include md {
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-b-lg-#{$name} {
+        @include lg {
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-b-xl-#{$name} {
+        @include xl {
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-b-xxl-#{$name} {
+        @include xxl {
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-b-xxxl-#{$name} {
+        @include xxxl {
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-l-#{$name} {
+        margin-left: $s !important;
+    }
+    .margin-l-sm-#{$name} {
+        @include sm {
+            margin-left: $s !important;
+        }
+    }
+    .margin-l-md-#{$name} {
+        @include md {
+            margin-left: $s !important;
+        }
+    }
+    .margin-l-lg-#{$name} {
+        @include lg {
+            margin-left: $s !important;
+        }
+    }
+    .margin-l-xl-#{$name} {
+        @include xl {
+            margin-left: $s !important;
+        }
+    }
+    .margin-l-xxl-#{$name} {
+        @include xxl {
+            margin-left: $s !important;
+        }
+    }
+    .margin-l-xxxl-#{$name} {
+        @include xxxl {
+            margin-left: $s !important;
+        }
+    }
+    .margin-y-#{$name} {
+        margin-top: $s !important;
+        margin-bottom: $s !important;
+    }
+    .margin-y-sm-#{$name} {
+        @include sm {
+            margin-top: $s !important;
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-y-md-#{$name} {
+        @include md {
+            margin-top: $s !important;
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-y-lg-#{$name} {
+        @include lg {
+            margin-top: $s !important;
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-y-xl-#{$name} {
+        @include xl {
+            margin-top: $s !important;
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-y-xxl-#{$name} {
+        @include xxl {
+            margin-top: $s !important;
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-y-xxxl-#{$name} {
+        @include xxxl {
+            margin-top: $s !important;
+            margin-bottom: $s !important;
+        }
+    }
+    .margin-x-#{$name} {
+        margin-left: $s !important;
+        margin-right: $s !important;
+    }
+    .margin-x-sm-#{$name} {
+        @include sm {
+            margin-left: $s !important;
+            margin-right: $s !important;
+        }
+    }
+    .margin-x-md-#{$name} {
+        @include md {
+            margin-left: $s !important;
+            margin-right: $s !important;
+        }
+    }
+    .margin-x-lg-#{$name} {
+        @include lg {
+            margin-left: $s !important;
+            margin-right: $s !important;
+        }
+    }
+    .margin-x-xl-#{$name} {
+        @include xl {
+            margin-left: $s !important;
+            margin-right: $s !important;
+        }
+    }
+    .margin-x-xxl-#{$name} {
+        @include xxl {
+            margin-left: $s !important;
+            margin-right: $s !important;
+        }
+    }
+    .margin-x-xxxl-#{$name} {
+        @include xxxl {
+            margin-left: $s !important;
+            margin-right: $s !important;
+        }
+    }
+
+}
+@each $name , $s in $borders {
+  .border-#{$name} {
+        border-width: $s;
+    }
+    .border-b-#{$name} {
+        border-bottom-width: $s;
+    }
+    .border-t-#{$name} {
+        border-top-width: $s;
+    }
+    .border-l-#{$name} {
+        border-left-width: $s;
+    }
+    .border-r-#{$name} {
+        border-right-width: $s;
+    }
+}
+@each $name , $s in $radius {
+  .rounded-#{$name} {
+        border-radius: $s;
+    }
+}
+@each $name, $s in $gaps {
+  .gp-#{$name} { gap: $s !important; }
+
+  .gp-sm-#{$name}  { @include sm  { gap: $s !important; } }
+  .gp-md-#{$name}  { @include md  { gap: $s !important; } }
+  .gp-lg-#{$name}  { @include lg  { gap: $s !important; } }
+  .gp-xl-#{$name}  { @include xl  { gap: $s !important; } }
+  .gp-xxl-#{$name} { @include xxl { gap: $s !important; } }
+  .gp-xxxl-#{$name}{ @include xxxl{ gap: $s !important; } }
+}
+
+@each $name, $s in $font-sizes {
+  .f-s-#{$name} { font-size: $s !important; }
+
+  .f-s-xl-#{$name}  { @include xl  { font-size: $s !important; } }
+  .f-s-xxl-#{$name} { @include xxl { font-size: $s !important; } }
+  .f-s-xxxl-#{$name}{ @include xxxl{ font-size: $s !important; } }
+}
+
+@each $name, $s in $percents {
+
+ .req-#{$name} {
+        @include req($s);
+    }
+    .vh--#{$name} {
+        height: calc(100vh - $s);
+    }
+    .xxl-vh--#{$name} {
+        @include xxl {
+            height: calc(100vh - $s) !important;
+        }
+    }
+    .less-xxl-min-vh--#{$name} {
+        @include less-xxl {
+            min-height: calc(100vh - $s);
+        }
+    }
+    .min-vh--#{$name} {
+        min-height: calc(100vh - $s);
+    }
+    .h-#{$name} {
+        height: $s;
+    }
+    .h-xl-#{$name} {
+        @include xl {
+            height: $s !important;
+        }
+    }
+    .h-xxl-#{$name} {
+        @include xxl {
+            height: $s !important;
+        }
+    }
+    .h-xxxl-#{$name} {
+        @include xxxl {
+            height: $s !important;
+        }
+    }
+    .max-h-#{$name} {
+        max-height: $s;
+    }
+    .max-h-#{$name} {
+        max-height: $s;
+    }
+    .max-h-xl-#{$name} {
+        @include xl {
+            max-height: $s !important;
+        }
+    }
+    .max-h-xxl-#{$name} {
+        @include xxl {
+            max-height: $s !important;
+        }
+    }
+    .max-h-xxxl-#{$name} {
+        @include xxxl {
+            max-height: $s !important;
+        }
+    }
+    .min-h-#{$name} {
+        min-height: $s !important;
+    }
+    .vw--#{$name} {
+        width: calc(100vw - $s);
+    }
+    .min-w-#{$name} {
+        min-width: $s;
+    }
+    .min-w-md-#{$name} {
+        @include md {
+            min-width: $s !important;
+        }
+    }
+    .min-w-less-md-#{$name} {
+        @include less-md {
+            min-width: $s;
+        }
+    }
+    .w-#{$name} {
+        width: $s;
+    }
+    .w-sm-#{$name} {
+        @include sm {
+            width: $s !important;
+        }
+    }
+    .w-less-sm-#{$name} {
+        @include less-sm() {
+            width: $s !important;
+        }
+    }
+    .w-md-#{$name} {
+        @include md {
+            width: $s !important;
+        }
+    }
+    .w-less-md-#{$name} {
+        @include less-md() {
+            width: $s !important;
+        }
+    }
+    .w-lg-#{$name} {
+        @include lg {
+            width: $s !important;
+        }
+    }
+    .w-xl-#{$name} {
+        @include xl {
+            width: $s !important;
+        }
+    }
+    .w-xxl-#{$name} {
+        @include xxl {
+            width: $s !important;
+        }
+    }
+    .w-xxxl-#{$name} {
+        @include xxxl {
+            width: $s !important;
+        }
+    }
+    .w--#{$name} {
+        width: calc(100% - $s);
+    }
+    .min-w-#{$name} {
+        min-width: $s;
+    }
+    .max-w-#{$name} {
+        max-width: $s;
+    }
+    .max-w-lg-#{$name} {
+        @include lg {
+            max-width: $s !important;
+        }
+    }
+    .max-w-xl-#{$name} {
+        @include xl {
+            max-width: $s !important;
+        }
+    }
+    .max-w-xxl-#{$name} {
+        @include xxl {
+            max-width: $s !important;
+        }
+    }
+    .max-w-xxxl-#{$name} {
+        @include xxxl {
+            max-width: $s !important;
+        }
+    }
+
+}
+
+.w-100vw {
+    width: 100vw;
+}
+.w-90vw {
+    width: 90vw;
+}
 @function get-size($key) {
     @return map-get($sizes, $key);
 }
+@each $name , $r in $rems {
+    .number-ver-fixer-#{$name} {
+        display: inline-block;
+        transform: translateY($r);
+    }
+};
+
 @each $name, $s in $sizes {
-    .f-s-#{$name} {
-        font-size: $s !important;
-    }
-    .f-s-xl-#{$name} {
-        @include xl {
-            font-size: $s !important;
-        }
-    }
-    .f-s-xxl-#{$name} {
-        @include xxl {
-            font-size: $s !important;
-        }
-    }
-    .f-s-xxxl-#{$name} {
-        @include xxxl {
-            font-size: $s !important;
-        }
-    }
-    .rounded-#{$name} {
-        border-radius: $s;
-    }
     .req-#{$name} {
         @include req($s);
     }
@@ -353,6 +1192,24 @@ $sizes:(
     .max-h-#{$name} {
         max-height: $s;
     }
+    .max-h-#{$name} {
+        max-height: $s;
+    }
+    .max-h-xl-#{$name} {
+        @include xl {
+            max-height: $s !important;
+        }
+    }
+    .max-h-xxl-#{$name} {
+        @include xxl {
+            max-height: $s !important;
+        }
+    }
+    .max-h-xxxl-#{$name} {
+        @include xxxl {
+            max-height: $s !important;
+        }
+    }
     .min-h-#{$name} {
         min-height: $s !important;
     }
@@ -362,8 +1219,58 @@ $sizes:(
     .min-w-#{$name} {
         min-width: $s;
     }
+    .min-w-md-#{$name} {
+        @include md {
+            min-width: $s !important;
+        }
+    }
+    .min-w-less-md-#{$name} {
+        @include less-md {
+            min-width: $s;
+        }
+    }
     .w-#{$name} {
         width: $s;
+    }
+    .w-sm-#{$name} {
+        @include sm {
+            width: $s !important;
+        }
+    }
+    .w-less-sm-#{$name} {
+        @include less-sm() {
+            width: $s !important;
+        }
+    }
+    .w-md-#{$name} {
+        @include md {
+            width: $s !important;
+        }
+    }
+    .w-less-md-#{$name} {
+        @include less-md() {
+            width: $s !important;
+        }
+    }
+    .w-lg-#{$name} {
+        @include lg {
+            width: $s !important;
+        }
+    }
+    .w-xl-#{$name} {
+        @include xl {
+            width: $s !important;
+        }
+    }
+    .w-xxl-#{$name} {
+        @include xxl {
+            width: $s !important;
+        }
+    }
+    .w-xxxl-#{$name} {
+        @include xxxl {
+            width: $s !important;
+        }
     }
     .w--#{$name} {
         width: calc(100% - $s);
@@ -394,64 +1301,8 @@ $sizes:(
             max-width: $s !important;
         }
     }
-    .gp-#{$name} {
-        gap: $s !important;
-    }
-    .pad-#{$name} {
-        padding: $s !important;
-    }
-    .pad-t-#{$name} {
-        padding-top: $s !important;
-    }
-    .pad-b-#{$name} {
-        padding-bottom: $s !important;
-    }
-    .pad-l-#{$name} {
-        padding-left: $s !important;
-    }
-    .pad-r-#{$name} {
-        padding-right: $s !important;
-    }
-    .pad-x-#{$name} {
-        padding-left: $s !important;
-        padding-right: $s !important;
-    }
-    .pad-y-#{$name} {
-        padding-top: $s !important;
-        padding-bottom: $s !important;
-    }
-    .margin-#{$name} {
-        margin: $s !important;
-    }
-    .margin-t-#{$name} {
-        margin-top: $s !important;
-    }
-    .cc-#{$name} {
-        margin-bottom: $s !important;
-    }
-    .margin-l-#{$name} {
-        margin-left: $s !important;
-    }
-    .margin-y-#{$name} {
-        margin-top: $s !important;
-        margin-bottom: $s !important;
-    }
-    .border-#{$name} {
-        border-width: $s;
-    }
-    .top-#{$name} {
-      top: $s
-    }
-    .left-#{$name} {
-      left: $s;
-    }
-    .right-#{$name} {
-      right: $s;
-    }
-    .bottom-#{$name} {
-      bottom: $s;
-    }
 }
+
 
 // TIMING
 $transitions: ("100": 100ms,"200": 200ms,"300": 300ms,"500": 500ms,"700": 700ms,"1000": 1s);
@@ -468,5 +1319,113 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
 @each $name, $index in $ZIndex {
   .z-#{$name} {
     z-index: $index !important;
+  }
+}
+::ng-deep {
+    & .p-select-option {
+          font-size: get-size('12px') !important;
+      }
+      & .p-select-label , .p-select-label-empty {
+          font-size: get-size('12px') !important;
+      }
+  .p-skeleton {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    background: #eef1f4 !important;
+  }
+    .p-toast {
+  // متن‌های داخل toast سفید
+  .p-toast-message,
+  .p-toast-message-content,
+  .p-toast-message-summary,
+  .p-toast-message-detail,
+  .p-toast-detail,
+  .p-toast-summary {
+    color: #fff !important;
+    font-size: get-size('12px') !important;
+    font-family: 'iran-sans' !important;
+  }
+  .p-toast-close-icon,
+  .p-toast-message-summary,
+  .p-toast-summary {
+    display: none !important;
+  }
+  // Success
+  .p-toast-message-success {
+    background: $green !important;
+    border-color: $green !important;
+  }
+  .p-toast-message-info {
+    background: #00000090 !important;
+    border-color: #00000090 !important;
+  }
+
+  // Error (Danger)
+  .p-toast-message-error {
+    background: $red !important;
+    border-color: $red !important;
+  }
+}
+    &.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-slider {
+        background-color: $blue1 !important;
+    }
+    &.p-toggleswitch-handle {
+        position: relative;
+        &::after {
+            position: absolute;
+            top: 0%;
+            left: 50%;
+            transform: translate(-50%);
+            content: "\2713";   /* or "\2713" */
+            display: inline-block;
+            color: $blue1 !important;
+            font-size: .6rem;
+            opacity: 0;
+            transition: opacity 300ms ease;
+        }
+        // background-color: $blue !important;
+
+    }
+    &.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-handle {
+        // background-color: $blue !important;
+        &::after {
+            opacity: 1;
+        }
+    }
+    &.p-tooltip-text {
+        font-size: get-size('10px') !important;
+    }
+    &.p-accordion {
+        width: 100% !important;
+        &.no-icon {
+           & .p-icon {
+             display: none !important;
+            }
+        }
+    }
+    &.p-accordionheader,.p-accordioncontent-content {
+        padding: 0 !important;
+    }
+    &.p-accordionpanel {
+        border: none !important;
+    }
+    --p-toggleswitch-width: 3.5rem;
+    &.p-inputtext {
+    background-color: $light-gray1 !important;
+    border-color: $light-gray1 !important;
+    color: $light-gray1 !important;
+    &:focus {
+        color:  black !important;
+    }
+    }
+    &.p-floatlabel {
+        color: $light-gray1 !important;
+    }
+}
+.thin-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px !important;
+    height: 12px !important;
   }
 }

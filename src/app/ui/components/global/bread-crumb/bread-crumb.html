@@ -1,0 +1,7 @@
+<ul class="m-0 px-0 pad-y-7px flex items-center list-unstyled f-s-12px gp-5px">
+    @for (item of links(); track $index) {
+        <li>
+            <a [routerLink]="item.link" class="f-s-12px text-light-gray-1 fw-semibold">{{item.title}}</a>
+        </li>
+    }
+</ul>

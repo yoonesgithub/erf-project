@@ -1,0 +1,73 @@
+<div dir="rtl" class="w-100 overflow-auto text-dark-gray vh-100 position-fixed top-0 start-0 d-flex f-s-_9 rounded-2 justify-content-center align-items-start pt-3 align-items-md-center bg-black-cover ">
+  <div (click)="closeDatePicker()" class="position-absolute z-1 w-100 h-100 top-0 start-0" ></div>
+  <div  class="date-picker z-2 bg-white py-2 rounded-8px shadow d-flex flex-column align-items-center gap-2">
+    <div class="w-100 d-flex flex-column justify-content-center gap-2 flex-sm-row">
+      <div class="col-12 flex-shrink-1 col-sm-6 rounded-8px bg-transparent border-1px border-solid border-gray-border p-2 d-flex align-items-center">
+        <button (click)="prevMonth()" class="col-2 border-0 bg-transparent" >
+            <i class="pi pi-angle-right number-ver-fixer-1 text-blue" ></i>
+        </button>
+        <div class="col-8">
+          <app-carousel [movePercent]="(selectedDate.month -1) * 100 ">
+            <div class="flex-nowrap f-s-13px d-flex justify-content-start align-items-center">
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">فروردین</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">اردیبهشت</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">خرداد</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">تیر</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">مرداد</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">شهریور</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">مهر</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">آبان</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">آذر</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">دی</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">بهمن</p>
+              <p class="w-100 flex-shrink-0 text-center m-0 p-0">اسفند</p>
+            </div>
+          </app-carousel>
+        </div>
+        <button (click)="nextMonth()" class="col-2 border-0 bg-transparent" >
+            <i class="pi pi-angle-left number-ver-fixer-1 text-blue" ></i>
+        </button>
+      </div>
+      <div class="col-12 flex-shrink-1 col-sm-6 rounded-8px bg-transparent border-1px border-solid border-gray-border p-2 d-flex align-items-center">
+        <button (click)="prevYear()" class="col-2 border-0 bg-transparent" >
+            <i class="pi pi-angle-right number-ver-fixer-1 text-blue" ></i>
+        </button>
+        <div class="col-8 position-relative">
+          <app-carousel [movePercent]="((50 + (selectedDate.year - now.year)) + 1) * 100" >
+            <div class="flex-nowrap te-300 f-s-13px d-flex justify-content-start align-items-center">
+              @for (item of getYears(); track $index) {
+                <p class="w-100 flex-shrink-0 text-center mt-0 p-0">
+                <span  class="d-inline-block">
+                  {{item}}
+                </span>
+              </p>
+              }
+
+            </div>
+          </app-carousel>
+        </div>
+        <button (click)="nexYear()" class="col-2 border-0 bg-transparent" >
+            <i class="pi pi-angle-left number-ver-fixer-1 text-blue" ></i>
+        </button>
+      </div>
+    </div>
+    @if(config().includeTime) {
+      <div [formGroup]="timeForm" class="w-100 py-2 d-flex justify-content-center gap-1 align-items-center">
+        <input formControlName="min" type="text" maxlength="2" class="cube-40px border-0 bg-light-gray text-main-purple f-s-_9 text-center rounded-2" >
+        <p class="m-0 text-gray mx-1 f-s-_9">:</p>
+        <input formControlName="hour" type="text" maxlength="2" class="cube-40px border-0 bg-light-gray text-main-purple f-s-_9 text-center rounded-2" >
+      </div>
+    }
+    <app-day-picker [day]="selectedDate.day" (setDay)="pickDay($event)" ></app-day-picker>
+    <div class="w-100 d-flex flex-column justify-content-center gap-2 flex-sm-row">
+      <button dir="ltr" class="col-12  text-main-purple flex-shrink-1 col-sm-6 rounded-8px bg-transparent border-1px border-solid border-gray-border p-2">
+        <span  class="d-inline-block f-s-13px">
+          {{selectedDate.year}} / {{selectedDate.month}} / {{selectedDate.day}}
+        </span>
+        <!-- بستن -->
+      </button>
+      <button [disabled]="timeForm.status != 'VALID'" (click)="confirmDate()" class="col-12 f-s-13px bg-blue border-0 text-white flex-shrink-1 col-sm-6 rounded-8px p-2">
+        تایید
+      </button>
+  </div>
+</div>

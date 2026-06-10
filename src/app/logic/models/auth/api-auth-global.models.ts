@@ -17,4 +17,5 @@ export interface AuthUserData {
   isPhoneNumberConfirmed: boolean;
   isEmailConfirmed: boolean;
   roles: string[];
+  imageProfileUrl: string
 }

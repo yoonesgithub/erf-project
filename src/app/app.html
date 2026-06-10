@@ -1,1 +1,5 @@
 <router-outlet></router-outlet>
+<p-toast></p-toast>
+@if(resolversLoading.isLoading()) {
+  <app-resolver-loading-progress-bar></app-resolver-loading-progress-bar>
+}

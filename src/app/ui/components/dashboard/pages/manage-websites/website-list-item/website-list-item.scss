@@ -1,0 +1,26 @@
+
+@import '../../../../../../../styles.scss';
+.menu {
+    display: none;
+    & > ul {
+        border-radius: 2px 8px 8px 2px;
+    }
+}
+.more-info {
+    &:hover {
+        .menu {
+            display: block;
+        }
+    }
+}
+.side-color {
+  width: get-size('5px');
+  height: 70%;
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  // background-color: gold;
+  transform: translateY(-50%);
+  border-radius: 0 8px 8px 0;
+
+}

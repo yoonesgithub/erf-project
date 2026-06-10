@@ -1,0 +1,16 @@
+@import '../../../../../../styles.scss';
+.password-cnt {
+    display: grid;
+    @include md {
+        grid-template-columns: repeat(2,1fr);
+    }
+    @include xl {
+        grid-template-columns: repeat(4,1fr);
+
+    }
+}
+.birthday-cnt {
+    @include md {
+        max-width: 14.75rem;
+    }
+}
