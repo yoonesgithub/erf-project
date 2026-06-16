@@ -1,0 +1,27 @@
+@import '../../../../../../styles.scss';
+:host ::ng-deep {
+    --p-toggleswitch-width: 3.5rem;
+ 
+
+}
+
+.close-btn {
+    top: 12px;
+    right: 12px;
+}
+.circle {
+    outline: 1px solid $light-gray1;
+    outline-offset: -3px;
+}
+.active-stepper {
+    & > .circle {
+        outline: 1px solid $gray2 !important;
+        background-color: $blue1 !important;
+    }
+    & > p {
+        color: $blue1 !important;
+    }
+    & > .line {
+        background-color: $blue1 !important;
+    }
+}

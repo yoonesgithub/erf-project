@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { DASHBOARD_ROUTER_BASE_PATH } from '../../constants/dashboard/dashboard-routes.consts';
 import { LoginPasswordBody } from '../../models/auth/api-auth-login-password.models';
 import { jwtDecode } from "jwt-decode";
+import { AUTH_REGISTER_API_URL } from '../../constants/auth/auth-api.consts';
 @Injectable({
   providedIn: 'root',
 })
@@ -20,7 +21,7 @@ export class Auth {
     this.router.navigate([`/${DASHBOARD_ROUTER_BASE_PATH}`]);
     this._setUserInLocalStorage(res.data);
   };
-  $register = (body: RegisterDto) => this.api.$post<RegisterSuccessResponse>('Auth/register', body);
+  $register = (body: RegisterDto) => this.api.$post<RegisterSuccessResponse>(AUTH_REGISTER_API_URL, body);
   // step 2 define service methods
   $loginOtpRequestCode = (body: LoginOTPRequestCodeDTO) => this.api.$post<LoginOTPRequestCodeApiResponse>('Auth/request-login-otp', body);
 

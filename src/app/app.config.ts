@@ -7,12 +7,14 @@ import { MyPreset } from './ui/primeNg/prime-ng-preset';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { MessageService } from 'primeng/api';
 import { authInterceptor } from './logic/interceptors/auth-interceptor';
+import { apiErrorInterceptor } from './logic/interceptors/notify-error-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(
       withInterceptors([
-        authInterceptor
+        authInterceptor,
+        apiErrorInterceptor
       ])
     ),
     provideBrowserGlobalErrorListeners(),

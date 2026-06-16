@@ -23,8 +23,8 @@ export class UserProfile {
       }))
     )
   }
-  $post = (body: SetProfileImgBody) =>
+  $changeProfilePhoto = (body: SetProfileImgBody) =>
        this.api.$post<SetProfileImgResponse>(SET_USER_PROFILE_PHOTO_API_URL,objectToFormData(body));
- $put = (body: EditProfileBody) =>
+ $editInformation = (body: EditProfileBody) =>
   this.api.$put<ProfileResponse>(CHANGE_USER_PROFILE_INFORMATIONS_API_URL, body, false);
 }

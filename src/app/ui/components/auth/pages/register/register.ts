@@ -47,6 +47,12 @@ export class Register {
     this.loading.set(true);
     this.auth.$register(this.form.getRawValue()).subscribe({
       next: () => {
+
+
+
+
+
+
         const body: LoginOTPRequestCodeDTO = {
           phoneNumber: this.phoneNumber.value
         }
@@ -59,6 +65,15 @@ export class Register {
             this.loading.set(false);
           }
         })
+
+
+
+
+
+
+
+
+
       },
       error: () => {
         this.loading.set(false);
@@ -66,6 +81,7 @@ export class Register {
     })
   }
    verifyOtpCode() {
+    
     this.verLoading.set(true);
     const body = {
       phoneNumber: this.phoneNumber.value,
@@ -74,7 +90,6 @@ export class Register {
     this.auth.$loginOtpVerifyCode(body).subscribe({
       next: () => {
         this.verLoading.set(false);
-
       },
       error: () => {
         this.verLoading.set(false);

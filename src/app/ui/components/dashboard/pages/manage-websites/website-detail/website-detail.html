@@ -1,0 +1,242 @@
+<div>
+    <div class="h-120px overflow-hidden position-relative">
+    </div>
+    <div class="pad-x-30px bg-gray-2 rounded-4px detail-cnt">
+        <div class="d-flex flex-column pad-b-50px pad-b-md-0 flex-md-row justify-content-md-between align-items-start">
+            <div class="d-flex align-items-start gp-30px">
+                <div style="transform: translateY(-50%);" class="req-110px d-flex align-items-center justify-content-center bg-main-light rounded-circle overflow-hidden border border-white">
+                    <img  [src]="localUrl()" class="cover-img" alt="">
+                </div>
+                <div class="d-flex flex-column flex-md-row align-items-md-center margin-t-20px gp-10px">
+                    <p class="f-s-15px flex-shrink-0 fw-semibold m-0">
+                        {{data().name_Website}}
+                    </p>
+                    <div class="w-1px d-none d-md-block h-20px rounded-pill bg-gray-border" ></div>
+                    <a [href]="data().url_Websit | smartLink" target="_blank" class="f-s-15px text-blue-1 flex-shrink-0 fw-lighter m-0">
+                        {{data().url_Websit}}
+                    </a>
+                </div>
+            </div>
+            <a [routerLink]="addOrderLink" class="margin-t-md-10px d-flex justify-content-center align-items-center h-40px rounded-8px bg-blue-1 text-white f-s-12px w-157px">
+                ثبت سفارش جدید
+            </a>
+        </div>
+
+
+
+
+                <form [formGroup]="form" (ngSubmit)="update()" class="w-100 w-xl-90 d-flex flex-column gp-30px pad-b-30px">
+
+<div class="w-100 w-xl-90 d-flex flex-column gp-45px">
+
+<div class="d-flex w-100 flex-column flex-md-row align-items-md-center gp-50px">
+
+<div class="flex-shrink-0 align-items-center d-flex flex-column gp-15px">
+<div class="req-110px rounded-circle bg-main-light overflow- hidden position-relative border-2px border-solid border-blue-1 d-flex align-items-center justify-content-center">
+<img  [src]="localUrl()" class="rounded-circle cover-img" alt="">
+<label for="media-file" class="bg-blue-1 pointer rounded-circle req-35px d-flex align-items-center justify-content-center position-absolute bottom-0 end-0">
+  <i class="pi pi-pencil" ></i>
+</label>
+</div>
+<label class="f-s-12px text-blue-1 pointer" for="media-file">ویرایش تصویر سایت</label>
+<input (setFile)="setWebsitePhoto($event)" accept="image/*" appFileSelector  [maxSizeMB]="2" [fileCategory]="'img'" id="media-file" type="file" class="d-none" >
+
+</div>
+
+<div class="w-100 d-flex flex-column gp-30px">
+
+<div class="w-100 d-flex flex-column flex-md-row gp-18px">
+
+<p-floatlabel class="w-100 w-md-33" variant="on">
+<input formControlName="Name_Website"
+class="w-100 f-s-12px h-50px px-3"
+pInputText
+autocomplete="off"/>
+<label class="f-s-12px ">
+نام سایت
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100 w-md-70" variant="on">
+<input formControlName="Url_Websit"
+class="w-100 f-s-12px h-50px px-3"
+pInputText
+autocomplete="off"/>
+<label class="f-s-12px ">
+آدرس سایت
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+</div>
+
+<div class="w-100 d-flex flex-column flex-md-row gp-18px">
+
+<p-floatlabel class="w-100 w-md-33" variant="on">
+<p-select
+[options]="L()?.hozehFaliyat ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Hozeh_Faliyat_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+حوزه فعالیت
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100 w-md-33" variant="on">
+<p-select
+[options]="L()?.hozehTakhasosi ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Hozeh_Takhasosi_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+حوزه تخصصی
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100 w-md-33" variant="on">
+<p-select
+[options]="L()?.zaban ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Zaban_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+زبان
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+</div>
+
+</div>
+</div>
+
+
+
+
+</div>
+
+<div class="w-100 d-flex align-items-center gp-8px">
+<p class="m-0 pointer te-300 f-s-12px flex-shrink-0 text-blue-1 ">اطلاعات مخاطب</p>
+<div class="w-100 h-1px line bg-blue-1 te-300 rounded-pill"></div>
+</div>
+
+<div class="d-flex flex-column gp-35px">
+
+<div class="mokhatab-inputs-cnt w-100 gp-20px">
+
+<p-floatlabel class="w-100" variant="on">
+<p-select
+[options]="L()?.noeMokhatab ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Noe_MoKhatab_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+نوع مخاطب
+<span class="-gray">(اختیاری)</span>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100" variant="on">
+<p-select
+[options]="L()?.lahnNegaresh ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Lahn_Negaresh_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+لحن نگارش
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100" variant="on">
+<p-select
+[options]="L()?.jensiyat ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Jensiyat_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+جنسیت مخاطب
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100" variant="on">
+<p-select
+[options]="L()?.radehSeni ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Radeh_Seni_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+رده سنی مخاطب
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100" variant="on">
+<p-select
+[options]="L()?.tahsilat ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Tahsilat_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+تحصیلات مخاطب
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+<p-floatlabel class="w-100" variant="on">
+<p-select
+[options]="L()?.sathDaramadi ?? []"
+optionLabel="title"
+optionValue="id"
+formControlName="T_L_Mokhatab_Sathe_Daramad_Id"
+class="w-100 d-flex align-items-center"/>
+<label class="f-s-12px ">
+سطح درامدی مخاطب
+<i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger"></i>
+</label>
+</p-floatlabel>
+
+</div>
+
+<div class="d-flex flex-column gp-8px w-100 w-md-70 w-xl-65">
+<label class="f-s-12px">
+توضیحات
+<span class="-gray">(اختیاری)</span>
+</label>
+
+<textarea
+formControlName="Tozihat"
+placeholder="توضیحات را وارد نمایید"
+class="w-100 rounded-8px border-1px border-solid border-gray-border pad-12px f-s-12px bg-dark-50 PH-dark-gray h-90px">
+</textarea>
+
+</div>
+
+</div>
+
+<div class="d-flex justify-content-end">
+<button [disabled]="form.invalid || form.pristine || updating()" type="submit" style="width: 15rem;" class="h-50px rounded-8px blue-gr-bg-2 text-white f-s-12px">
+  @if(updating()) {
+    <i class="pi pi-spin pi-spinner" > </i>
+  } @else {
+    ذخیره تغییرات
+  }
+</button>
+</div>
+
+</form>
+    </div>
+</div>

@@ -13,6 +13,37 @@
   box-sizing: border-box;
   font-family: 'iran-sans';
 }
+
+* {
+  --sb-track-color: #000000;
+  --sb-thumb-color: #4ea7e3;
+  --sb-size: 4px;
+}
+
+*::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 3px;
+
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
+textarea {
+  resize: none;
+}
 input , textarea {
   outline: none !important;
 }
@@ -92,7 +123,15 @@ button {
   }
 // display
 // flex
-
+.grid {
+  display: grid;
+}
+$cols: (1,2,3,4);
+@each $col in $cols {
+  .grid-col-#{$col} {
+    grid-template-columns: repeat($col, 1fr);
+  }
+}
 .flex {
   display: flex;
 }
@@ -281,6 +320,9 @@ $colors: (
 .blue-gr-bg-2 {
   background: #0A41B4;
   background: linear-gradient(270deg, rgba(10, 65, 180, 1) 0%, rgba(36, 164, 224, 1) 100%);
+}
+@mixin BlueOneFilter {
+  filter: brightness(0) saturate(100%) invert(62%) sepia(97%) saturate(1183%) hue-rotate(176deg) brightness(92%) contrast(94%);
 }
 // ===================================================================
 //sizes
@@ -1332,41 +1374,7 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
     width: 100% !important;
     height: 100% !important;
     border-radius: 0 !important;
-    background: #eef1f4 !important;
   }
-    .p-toast {
-  // متن‌های داخل toast سفید
-  .p-toast-message,
-  .p-toast-message-content,
-  .p-toast-message-summary,
-  .p-toast-message-detail,
-  .p-toast-detail,
-  .p-toast-summary {
-    color: #fff !important;
-    font-size: get-size('12px') !important;
-    font-family: 'iran-sans' !important;
-  }
-  .p-toast-close-icon,
-  .p-toast-message-summary,
-  .p-toast-summary {
-    display: none !important;
-  }
-  // Success
-  .p-toast-message-success {
-    background: $green !important;
-    border-color: $green !important;
-  }
-  .p-toast-message-info {
-    background: #00000090 !important;
-    border-color: #00000090 !important;
-  }
-
-  // Error (Danger)
-  .p-toast-message-error {
-    background: $red !important;
-    border-color: $red !important;
-  }
-}
     &.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-slider {
         background-color: $blue1 !important;
     }
@@ -1376,7 +1384,7 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
             position: absolute;
             top: 0%;
             left: 50%;
-            transform: translate(-50%);
+            transform: translate(-40%);
             content: "\2713";   /* or "\2713" */
             display: inline-block;
             color: $blue1 !important;
@@ -1412,15 +1420,24 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
     }
     --p-toggleswitch-width: 3.5rem;
     &.p-inputtext {
-    background-color: $light-gray1 !important;
-    border-color: $light-gray1 !important;
-    color: $light-gray1 !important;
-    &:focus {
-        color:  black !important;
-    }
+    background-color: $dark50 !important;
+    color: #fff !important;
     }
     &.p-floatlabel {
-        color: $light-gray1 !important;
+        color: #fff !important;
+        background-color: $gray2 !important;
+    }
+    --p-toggleswitch-width: 3.5rem;
+        &.p-select {
+        border-radius: get-size('8px') !important;
+        background-color: $dark50;
+        height: get-size('50px') !important;
+    }
+    &.p-select-option {
+        font-size: get-size('12px') !important;
+    }
+    &.p-select-label {
+        font-size: get-size('12px') !important;
     }
 }
 .thin-scrollbar {

@@ -22,7 +22,7 @@ export const apiErrorInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, ne
           if (body.message?.length) {
             notif.error('خطا', body.message);
           } else {
-            notif.error('خطا', body.message || 'خطایی رخ داده است');
+            notif.error('خطا',  'خطایی رخ داده است');
           }
         }
       }

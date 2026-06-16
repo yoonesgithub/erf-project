@@ -27,7 +27,6 @@ export type EditProfileForm = {
   email: FormControl<string>;
   phoneNumber: FormControl<string>;
   tarikhTavalod: FormControl<string>;
-  tarikhTavalodPersian: FormControl<string>;
   nameFamily: FormControl<string>;
   is_Giv_Email: FormControl<boolean>;
   is_Giv_SMS: FormControl<boolean>;

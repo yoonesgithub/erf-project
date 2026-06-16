@@ -1,15 +1,14 @@
-<div class="bg-white h-157px position-relative website-item border-1px d-flex flex-column justify-content-between border-solid border-gray-border pad-15px position-relative rounded-16px " >
-    <div [style.backgroundColor]="website().color_Code" class="side-color" ></div>
+<div class="bg-gray-2 h-157px position-relative website-item border-1px d-flex flex-column justify-content-between  pad-15px position-relative rounded-16px " >
     <div class="d-flex justify-content-between align-items-start">
         <div class="d-flex align-items-center gp-8px">
-            <div class="rounded-circle cube-50px overflow-hidden">
-                <img class="fit-img" [src]="website().logo_Url | apiUrl" alt="">
+            <div class="rounded-circle req-50px  overflow-hidden">
+                <img class="cover-img" [src]="website().logo_Url | apiUrl" alt="">
             </div>
             <div class="d-flex flex-column gp-8px f-s-12px">
                 <p class="m-0 w-157px text-nowrap max-w-157px overflow-hidden">
                     {{website().name_Website}}
                 </p>
-                <a [href]="website().url_Websit" target="_blank" class="m-0 text-nowrap max-w-157px overflow-hidden">
+                <a [href]="website().url_Websit | smartLink" target="_blank" class="m-0 text-nowrap text-blue-1 max-w-157px overflow-hidden">
                     {{website().url_Websit}}
                 </a>
             </div>
@@ -17,23 +16,15 @@
         <button class="bg-transparent position-relative more-info">
             <i class="pi pi-ellipsis-v text-dark-gray" ></i>
             <div style="top: 65%; left: 65%;" class="menu position-absolute" >
-                <ul class="m-0 w-120px pad-x-10px shadow d-flex flex-column list-unstyled pad-y-15px bg-white  gp-15px">
+                <ul class="m-0 w-120px pad-x-10px shadow d-flex flex-column list-unstyled pad-y-15px bg-gray-2 gp-15px">
                     <li class="w-100">
-                        <a [routerLink]="[websiteLink, website().id]" class="d-flex align-items-center gp-8px">
-                            <img src="media/svg/dashboard/pages/website/Pen.svg" alt="">
-                            <p class="f-s-10px m-0 text-dark">ویرایش</p>
+                        <a [routerLink]="[websiteLink, website().id]" class="d-flex w-100 align-items-center gp-8px">
+                            <p class="f-s-10px m-0 text-light-gray-1 w-100 text-end hover-text-blue-1">ویرایش</p>
                         </a>
                     </li>
                     <li class="w-100">
-                        <a class="d-flex align-items-center gp-8px">
-                            <img src="media/svg/dashboard/pages/website/Archived.svg" alt="">
-                            <p class="f-s-10px m-0 text-dark">آرشیو</p>
-                        </a>
-                    </li>
-                    <li class="w-100">
-                        <a [href]="website().url_Websit | smartLink" target="_blank" class="d-flex align-items-center gp-8px">
-                            <img src="media/svg/dashboard/pages/website/Eye.svg" alt="">
-                            <p class="f-s-10px m-0 text-dark">مشاهده</p>
+                        <a [href]="website().url_Websit | smartLink" target="_blank" class="d-flex w-100 align-items-center gp-8px">
+                            <p class="f-s-10px m-0 text-light-gray-1 text-end w-100 hover-text-blue-1">مشاهده</p>
                         </a>
                     </li>
                 </ul>
@@ -41,11 +32,11 @@
         </button>
     </div>
     <div class="d-flex gp-10px">
-        <a [routerLink]="[websiteLink, website().id]"  class="w-50 h-35px d-flex align-items-center justify-content-center rounded-8px bg-transparent border-1px border-solid border-gray-border text-blue f-s-12px">
+        <a [routerLink]="[websiteLink, website().id]"  class="w-50 h-35px d-flex align-items-center justify-content-center rounded-8px bg-transparent bg-blue-1 text-white f-s-12px">
              مدیریت
         </a>
-        <button class="w-50 h-35px rounded-8px bg-transparent border-1px border-solid border-blue text-blue f-s-12px">
+        <a class="w-50 h-35px rounded-8px d-flex justify-content-center align-items-center bg-transparent border-2px border-solid border-light-gray-1 text-light-gray-1 f-s-12px">
             ثبت سفارش
-        </button>
+        </a>
     </div>
 </div>

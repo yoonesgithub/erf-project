@@ -1,10 +1,42 @@
-<div class="flex flex-col gp-25px" >
+<div class="flex flex-col gp-30px" >
   <div class="flex w-100 items-center justify-between">
     <app-bread-crumb [links]="links()" ></app-bread-crumb>
-    <button class="h-40px rounded-8px pad-x-35px blue-gr-bg-2 text-white f-s-12px">افزودن سایت</button>
+    <button (click)="showDialog.set(true)" class="h-40px rounded-8px pad-x-35px blue-gr-bg-2 text-white f-s-12px">افزودن سایت</button>
   </div>
-  <div class="gp-10px grid g-col-4">
-    <!-- <app-website-list-item></app-website-list-item> -->
+  <div class="gp-15px grid grid-col-4  pad-30px rounded-8px">
+    @if (loading()) {
+           <div class="h-157px rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px  rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+           <div class="h-157px  rounded-16px overflow-hidden" >
+              <p-skeleton ></p-skeleton>
+          </div>
+      } @else {
+        @for (item of websites(); track $index) {
+          <app-website-list-item [website]="item" ></app-website-list-item>
+        }
+      }
   </div>
 
 </div>
+@if(showDialog()) {
+  <app-dialog-website [loading]="creatingWebsite()" (emitValue)="createWebsite($event)" (close)="showDialog.set(false)" class="position-relative z-1000" ></app-dialog-website>
+}
