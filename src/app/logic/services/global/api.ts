@@ -24,12 +24,12 @@ $post = <T>(address: string, entity: any, options: any = {}): Observable<T> =>
     { ...(options as object), observe: 'body' as const } as any
   ) as Observable<T>;
 
-$put = <T>(address: string, entity: any, includeIdInUrl: boolean = true, options: any = {}): Observable<T> =>
+$put = <T>(address: string, entity: any, includeIdInUrl: boolean = true , options: any = {}): Observable<T> =>
 {
   const finalPath: string = includeIdInUrl ?  `${this.baseAddress}${address}/${entity.id}` : `${this.baseAddress}${address}`
   return this.http.put<T>(
    finalPath,
-    entity instanceof FormData ? entity : _.omit(entity, 'id'),
+    entity instanceof FormData ? entity : (includeIdInUrl ? _.omit(entity, 'id') : entity),
     { ...(options as object), observe: 'body' as const } as any
   ) as Observable<T>;
 }

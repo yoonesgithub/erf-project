@@ -131,6 +131,42 @@ $cols: (1,2,3,4);
   .grid-col-#{$col} {
     grid-template-columns: repeat($col, 1fr);
   }
+  .grid-col-md-#{$col} {
+    @include md {
+      grid-template-columns: repeat($col, 1fr) !important;
+    }
+  }
+  .grid-col-sm-#{$col} {
+    @include sm {
+      grid-template-columns: repeat($col, 1fr) !important;
+    }
+  }
+  .grid-col-lg-#{$col} {
+    @include lg {
+      grid-template-columns: repeat($col, 1fr) !important;
+    }
+  }
+  .grid-col-xl-#{$col} {
+    @include xl {
+      grid-template-columns: repeat($col, 1fr) !important;
+    }
+  }
+  .grid-col-xxl-#{$col} {
+    @include xxl {
+      grid-template-columns: repeat($col, 1fr) !important;
+    }
+  }
+  .grid-col-xxxl-#{$col} {
+    @include xxl {
+      grid-template-columns: repeat($col, 1fr) !important;
+    }
+  }
+
+  .span-sm-#{$col} {
+    @include sm {
+      grid-column: span $col;
+    }
+  }
 }
 .flex {
   display: flex;
@@ -221,7 +257,11 @@ $cols: (1,2,3,4);
   cursor: pointer;
 }
 .text-center {
-  text-align: center;
+  text-align: center !important;
+  & * {
+
+    text-align: center;
+  }
 }
 .cover-img {
     object-fit: cover;
@@ -255,7 +295,7 @@ $cols: (1,2,3,4);
 $blue1: #4EA7E3;
 $red1: #AF1C1C;
 $dark1: #131313;
-$dark50: #09090950;
+$dark50: #09090980;
 $white: #fff;
 $gray1: #3A3B3F;
 $gray2: #15191A;
@@ -264,6 +304,7 @@ $light-gray2: #3F3F3F;
 $green1: #4Fc82F;
 $red: #BB1C24;
 $green: #4CAF50;
+$prime-border: #52525b;
 // map
 $colors: (
   "black": #000,
@@ -280,6 +321,7 @@ $colors: (
   "light-gray-2": $light-gray2,
   "green-1": $green1,
   "green": $green,
+  "prime-border": $prime-border,
 );
 // loop
 @each $name, $color in $colors {
@@ -1364,21 +1406,21 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
   }
 }
 ::ng-deep {
-    & .p-select-option {
+  .p-select-option {
           font-size: get-size('12px') !important;
-      }
-      & .p-select-label , .p-select-label-empty {
+  }
+  .p-select-label , .p-select-label-empty {
           font-size: get-size('12px') !important;
-      }
+  }
   .p-skeleton {
     width: 100% !important;
     height: 100% !important;
     border-radius: 0 !important;
   }
-    &.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-slider {
+    .p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-slider {
         background-color: $blue1 !important;
     }
-    &.p-toggleswitch-handle {
+    .p-toggleswitch-handle {
         position: relative;
         &::after {
             position: absolute;
@@ -1395,16 +1437,16 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
         // background-color: $blue !important;
 
     }
-    &.p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-handle {
+    .p-toggleswitch.p-toggleswitch-checked .p-toggleswitch-handle {
         // background-color: $blue !important;
         &::after {
             opacity: 1;
         }
     }
-    &.p-tooltip-text {
+    .p-tooltip-text {
         font-size: get-size('10px') !important;
     }
-    &.p-accordion {
+    .p-accordion {
         width: 100% !important;
         &.no-icon {
            & .p-icon {
@@ -1412,31 +1454,31 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
             }
         }
     }
-    &.p-accordionheader,.p-accordioncontent-content {
+    .p-accordionheader,.p-accordioncontent-content {
         padding: 0 !important;
     }
-    &.p-accordionpanel {
+    .p-accordionpanel {
         border: none !important;
     }
     --p-toggleswitch-width: 3.5rem;
-    &.p-inputtext {
+    .p-inputtext,.p-inputnumber, textarea {
     background-color: $dark50 !important;
     color: #fff !important;
     }
-    &.p-floatlabel {
+    .p-floatlabel {
         color: #fff !important;
-        background-color: $gray2 !important;
+        background-color: transparent !important;
     }
     --p-toggleswitch-width: 3.5rem;
-        &.p-select {
+        .p-select {
         border-radius: get-size('8px') !important;
         background-color: $dark50;
         height: get-size('50px') !important;
     }
-    &.p-select-option {
+    .p-select-option {
         font-size: get-size('12px') !important;
     }
-    &.p-select-label {
+    .p-select-label {
         font-size: get-size('12px') !important;
     }
 }
@@ -1444,5 +1486,20 @@ $ZIndex: ("0": 0,"1": 1,"2": 2,"3": 3,"4": 4,"5": 5,"6": 5,"7": 5,"8": 5,"9": 5,
   &::-webkit-scrollbar {
     width: 4px !important;
     height: 12px !important;
+  }
+}
+textarea {
+  &:focus {
+    border-color: $blue1 !important;
+  }
+}
+input,textarea {
+  &::placeholder {
+    transition:  opacity 300ms ease;
+  }
+  &:focus {
+    &::placeholder {
+      color: transparent !important;
+    }
   }
 }

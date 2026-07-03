@@ -94,7 +94,8 @@ setProfilePhoto(outPut: FileSelectionDirectiveOutput) {
     }
   })
 }
-readonly settingProfilePhoto = signal<boolean>(false);
+ settingProfilePhoto = signal<boolean>(false);
+ 
   // change profile info
   editUserInformations() {
     const body = this.editProfileForm.getRawValue();
@@ -111,5 +112,5 @@ readonly settingProfilePhoto = signal<boolean>(false);
     })
 
   }
-  readonly edittingUserInformations = signal<boolean>(false);
+   edittingUserInformations = signal<boolean>(false);
 }

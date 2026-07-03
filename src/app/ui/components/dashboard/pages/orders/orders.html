@@ -1,0 +1,57 @@
+<div class="flex pad-10px pad-md-20px pad-lg-30px flex-col gp-20px gp-lg-30px" >
+    <div class="flex items-center justify-content-between">
+        <app-bread-crumb [links]="bradCrumbLinks" ></app-bread-crumb>
+    </div>
+     <p-table [value]="data()!" stripedRows>
+            <ng-template #header>
+                <tr>
+                    <th class="f-s-12px text-center h-70px">
+                      کد محتوا
+                    </th>
+                    <th class="f-s-12px text-center h-70px">
+                      عنوان محتوا
+                    </th>
+                    <th class="f-s-12px text-center h-70px">
+                       حداقل کلمه
+                    </th>
+                    <th class="f-s-12px text-center h-70px">
+                       حداکثر کلمه
+                    </th>
+                    <th class="f-s-12px text-center h-70px">
+                        زمان تحویل
+                    </th>
+                    <th class="f-s-12px text-center h-70px">
+                         نام سایت
+                    </th>
+                    <th class="f-s-12px text-center h-70px">
+                          عملیات
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-item>
+                <tr>
+                    <td class="f-s-12px text-center">
+                      {{item.package_Costum_Code}}
+                    </td>
+                    <td class="f-s-12px text-center">
+                      {{item.onvan_Mohtava}}
+                    </td>
+                    <td class="f-s-12px text-center">
+                      {{item.min_Kalameh_Dar_Mohtava}}
+                    </td>
+                    <td class="f-s-12px text-center">
+                      {{item.max_Kalameh_Dar_Mohtava}}
+                    </td>
+                    <td class="f-s-12px text-center">
+                      {{item.t_L_Zaman_Tahvil_Title}}
+                    </td>
+                    <td class="f-s-12px text-center">
+                      {{item.t_User_Website_Title}}
+                    </td>
+                    <td class="f-s-12px text-center">
+                      <button class="f-s-12px blue-gr-bg-2 pad-x-20px h-30px rounded-4px">مشاهده</button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+</div>

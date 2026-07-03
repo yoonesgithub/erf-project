@@ -11,15 +11,14 @@
               <form (ngSubmit)="requestOtpCode()" [formGroup]="formReq" class="w-100 flex flex-col items-center gp-10px">
                 <label class="f-s-12px w-100 text-white" for="name">شماره تماس</label>
                 <input formControlName="phoneNumber" type="text" placeholder="شماره تماس" id="name"
-                    class="w-100 border-0 h-40px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
+                    class="w-100 border-0 h-50px fs-12px text-light-gray-1 PH-light-gray-1 rounded-15px  outline-0 text-center bg-dark-50">
 
                 <button [disabled]="formReq.invalid || reqLoading()" dir="ltr"
-                    class="flex items-center justify-center text-white gp-10px blue-gr-bg w-100 border-0 h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
+                    class="flex items-center justify-center text-white gp-10px blue-gr-bg w-100 border-0 h-50px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
                     type="submit">
                     @if(reqLoading()) {
                       <i class="pi pi-spin pi-spinner" ></i>
                     } @else {
-                      <img src="media/svg/login/teacup.svg">
                       دریافت کد
                     }
                 </button>
@@ -44,13 +43,12 @@
                     ارسال مجدد کد
                 </button>
                 <button [disabled]="formVer.invalid || verLoading() || formReq.invalid" dir="ltr"
-                    class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 text-white h-40px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
+                    class="flex items-center justify-center gp-10px blue-gr-bg w-100 border-0 text-white h-50px margin-t-10px f-s-15px rounded-15px outline-0 text-center pointer"
                     type="submit">
 
                     @if(verLoading()) {
                       <i class="pi pi-spin pi-spinner" ></i>
                     } @else {
-                      <img src="media/svg/login/teacup.svg">
                       ورود
                     }
                 </button>

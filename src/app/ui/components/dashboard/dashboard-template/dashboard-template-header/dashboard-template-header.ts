@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Auth } from '../../../../../logic/services/auth/auth';
-import { ApiUrlPipe } from '../../../../../logic/pipes/global/api-url-pipe';
+import { ApiUrlPipe } from '../../../../../logic/pipes/global/api-url.pipe';
 
 @Component({
   selector: 'app-dashboard-template-header',

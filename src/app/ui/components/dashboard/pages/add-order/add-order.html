@@ -1,0 +1,223 @@
+<div class="flex pad-10px pad-md-20px pad-lg-30px flex-col gp-20px gp-lg-30px" >
+    <div class="flex items-center justify-content-between">
+        <app-bread-crumb [links]="bradCrumbLinks" ></app-bread-crumb>
+    </div>
+    <form (ngSubmit)="buy()" [formGroup]="form" class="w-100 rounded-8px bg-gray-2 pad-x-25px pad-y-18px flex gp-24px align-items-start flex-col">
+        <p class="m-0 f-s-13px fw-semibold">ثبت سفارش تولید محتوا</p>
+        <!-- website selection -->
+         <div class="w-100 flex flex-col gp-24px">
+            <div class="flex w-100 items-center gp-10px">
+                <p class="m-0 f-s-12px text-blue-1 flex-shrink-0">انتخاب وبسایت</p>
+                <div class="w-100 h-1px bg-blue-1 rounded-pill" ></div>
+            </div>
+            <div class="flex w-100 flex-wrap pad-y-5px items-center gp-24px">
+
+                @for (item of websites(); track item.id) {
+                 <div
+                (click)="selectWebsite(item.id)"
+                [class.selected]="isWebsiteSelected(item.id)"
+                 class="flex flex-col pointer gp-10px items-center">
+                     <div  class="req-60px website-img rounded-circle te-300 position-relative">
+                         <img [src]="item.logo_Url | apiUrl" class="cover-img rounded-circle"  alt="">
+                     </div>
+                     <p class="m-0 te-300 f-s-12px w-60px text-center text-nowrap max-w-100 overflow-hidden">
+                         {{item.name_Website}}
+                     </p>
+                 </div>
+               }
+            </div>
+        </div>
+        <!-- website selection -->
+
+        <div class="flex w-100 items-center gp-10px">
+            <p class="m-0 f-s-12px text-blue-1 flex-shrink-0">اطلاعات سفارش</p>
+            <div class="w-100 h-1px bg-blue-1 rounded-pill" ></div>
+        </div>
+        <div class="w-100 grid grid-col-1 grid-col-sm-2 grid-col-xl-3 grid-col-xxl-4 gp-24px">
+          <p-floatlabel class="w-100" variant="on">
+           <input formControlName="Onvan_Mohtava" placeholder="عنوان مقاله را وارد نمایید" class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+           <label class="f-s-12px" >عنوان محتوا
+               <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+           </label>
+       </p-floatlabel>
+       <p-floatlabel class="w-100" variant="on">
+         <p-select
+         [options]="noeMohtavaLookups()"
+         optionLabel="title"
+         optionValue="id"
+         formControlName="T_L_Noe_Mohtava_Id"
+         class="w-100 flex items-center" />
+        <label class="f-s-12px" > نوع محتوا
+            <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+        </label>
+    </p-floatlabel>
+      <p-floatlabel class="w-100" variant="on">
+     <input formControlName="Onvan_Kalamat_Kilidi"  placeholder="عنوان کلمات کلیدی اصلی را وارد نمایید" class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+     <label class="f-s-12px" >کلمات کلیدی اصلی
+         <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+     </label>
+ </p-floatlabel>
+  <div class="d-none d-xxl-block" ></div>
+
+  <div class="flex w-100 flex-col gp-10px">
+     <p-floatlabel class="w-100"  variant="on">
+             <div class="flex bg-dark-1 items-center rounded-8px overflow-hidden border-solid border-1px border-blue-1 w-100 justify-between gp-10px h-50px">
+             <p-inputnumber formControlName="Min_Kalameh_Dar_Mohtava" mode="decimal" placeholder="حداقل" class="w-100 no-border f-s-12px text-center h-50px px-3" autocomplete="off" />
+             <div class="h-50 rounded-pill w-1px bg-blue-1" ></div>
+             <p-inputnumber formControlName="Max_Kalameh_Dar_Mohtava" mode="decimal" placeholder="حداکثر" class="w-100 no-border f-s-12px h-50px px-3 text-center" autocomplete="off" />
+             </div>
+             <label class="f-s-12px" >
+                 تعداد کلمه
+                 (حداقل 200)
+                 <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+             </label>
+     </p-floatlabel>
+     <ul class="flex gp-6px w-100 list-unstyled p-0 m-0">
+         <li class="w-25">
+             <button type="button" (click)="setMinMax(500,700)" class="rounded-4px f-s-10px text-white bg-blue-1 h-30px h-lg-20px w-100" >
+                 <span class="number-ver-fixer-_5">
+                     700-500
+                 </span>
+             </button>
+         </li>
+         <li class="w-25">
+             <button type="button" (click)="setMinMax(800,1000)" class="rounded-4px f-s-10px text-white bg-blue-1 h-30px h-lg-20px w-100" >
+                 <span class="number-ver-fixer-_5">
+                     1,000-800
+                 </span>
+             </button>
+         </li>
+         <li class="w-25">
+             <button type="button" (click)="setMinMax(1000, 1200)" class="rounded-4px f-s-10px text-white bg-blue-1 h-30px h-lg-20px w-100" >
+                 <span class="number-ver-fixer-_5">
+                     1,200-1,000
+                 </span>
+             </button>
+         </li>
+         <li class="w-25">
+             <button type="button" (click)="setMinMax(1200, 1500)" class="rounded-4px f-s-10px text-white bg-blue-1 h-30px h-lg-20px w-100" >
+                 <span class="number-ver-fixer-_5">
+                     1,500-1,200
+                 </span>
+             </button>
+         </li>
+     </ul>
+
+  </div>
+      <p-floatlabel class="w-100" variant="on">
+        <p-select
+         optionLabel="title"
+         optionValue="id"
+         [options]="keyfiatLookups()"
+         formControlName="T_L_Keyfiat_Neveshteh_Id"
+         class="w-100 flex items-center" />
+        <label class="f-s-12px" > کیفیت نوشته
+            <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+        </label>
+    </p-floatlabel>
+       <p-floatlabel class="w-100" variant="on">
+        <p-select
+         optionLabel="title"
+         optionValue="id"
+         [options]="zamanTahvilLookups()"
+         formControlName="T_L_Zaman_Tahvil_Id"
+         class="w-100 flex items-center" />
+        <label class="f-s-12px" > زمان تحویل
+            <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+        </label>
+    </p-floatlabel>
+       <p-floatlabel class="w-100" variant="on">
+        <p-select
+         optionLabel="title"
+         optionValue="id"
+         [options]="zabanHaLookups()"
+         formControlName="T_L_Zaban_Id"
+         class="w-100 flex items-center" />
+        <label class="f-s-12px" > زبان محتوا
+            <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+        </label>
+    </p-floatlabel>
+    </div>
+
+        <div class="flex w-100 items-center gp-10px">
+            <p class="m-0 f-s-12px text-blue-1 flex-shrink-0">اطلاعات بیشتر</p>
+            <div class="w-100 h-1px bg-blue-1 rounded-pill" ></div>
+        </div>
+
+           <div class="grid grid-col-1 grid-col-sm-2 grid-col-xl-3 grid-col-xxl-4 gp-24px w-100">
+               <p-floatlabel class="w-100"  variant="on">
+                <input formControlName="Meta_Titel" placeholder=" متا تایتل را وارد نمایید" class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >متا تایتل
+                </label>
+            </p-floatlabel>
+               <p-floatlabel class="w-100"  variant="on">
+                <input formControlName="Meta_Description" placeholder="متا دسکریپشن را وارد نمایید" class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >متا دسکریپشن
+                </label>
+            </p-floatlabel>
+               <p-floatlabel class="span-sm-2 span-xl-1 span-xxl-2" variant="on">
+                <input formControlName="Tozihat" placeholder="توضیحات را وارد نمایید" class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <label class="f-s-12px" >توضیحات
+                    (اختیاری)
+                </label>
+            </p-floatlabel>
+        </div>
+
+        <div class="flex flex-col flex-xxl-row w-100 align-items-start gp-15px gp-md-24px">
+             <div class="flex flex-col w-100 w-xxl-60 gp-10px">
+                <label class="f-s-12px">
+                 عنوان یا کلمه کلیدی فرعی مورد نظر خود را وارد نمائید (هر عنوان یا کلمه کلیدی را با Enter از هم جدا کنید)
+                <i class="pi pi-star-fill d-inline-block me-1 f-s-7px text-danger" ></i>
+                </label>
+                <textarea formControlName="Onvan_Ya_Kalamat_Fari" class="h-120px rounded-8px bg-gray-50 border-1px border-solid border-prime-border pad-10px f-s-12px text-white" ></textarea>
+            </div>
+            @if(file.value == null) {
+              <input
+              appFileSelector
+              [fileCategory]="'any'"
+              [maxSizeMB]="20"
+              (setFile)="setFile($event)"
+              type="file" name="" id="file" class="d-none" >
+              <label for="file" class="border-solid pointer xxl-mt-fixer flex items-center pad-x-35px gp-8px justify-center border-1px h-40px rounded-8px border-blue-1 f-s-12px text-blue-1" >
+                  <img src="media/svg/dashboard/Upload.svg" alt="">
+                  افزودن فایل
+              </label>
+            } @else {
+              <app-file-item
+              (remove)="file.setValue(null)"
+              class="max-w-100 xxl-mt-fixer"
+              [file]="file.value" ></app-file-item>
+            }
+        </div>
+
+
+        <div class="w-100 gp-20px gp-md-10px flex flex-col flex-md-row items-center justify-content-between">
+            <div  class="rounded-8px border-1px min-w-100 min-w-md-50 min-w-xxl-35 gp-20px border-blue-1 h-60px pad-x-18px flex items-center justify-content-between" style="border-style: dashed;" >
+                <p class="f-s-13px fw-semibold mb-0">
+                    <span class="d-none d-md-inline" >
+                        محاسبه
+                    </span>
+                     هزینه نهایی
+                </p>
+                <div class="flex items-center gp-10px">
+                    <p class="f-s-13px mb-0 text-blue-1">
+                        <span class="fw-semibold">
+                            {{1200000 | rialToman | currency : 'CLP': ''}}
+                        </span>
+                        تومان
+                    </p>
+                    <img class="w-20px pointer" src="media/svg/dashboard/Info-Circle.svg" alt="">
+                </div>
+            </div>
+            <button [disabled]="form.invalid || buying()" type="submit" class="f-s-12px rounded-8px text-white blue-gr-bg-2 pad-x-60px h-50px min-w-less-md-100">
+              @if(buying()) {
+                <i class="text-white pi pi-spin pi-spinner" ></i>
+              } @else {
+                ثبت سفارش
+              }
+            </button>
+        </div>
+    </form>
+</div>
+
+

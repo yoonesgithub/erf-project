@@ -12,7 +12,7 @@ import { FileSelectionDirectiveOutput } from '../../../../../../logic/models/glo
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { stringifyWebstiesSocialLinks } from '../../../../../../logic/utility/websites/websites.utl';
-import { SmartLinkPipe } from '../../../../../../logic/pipes/global/smart-link-pipe';
+import { SmartLinkPipe } from '../../../../../../logic/pipes/global/smart-link.pipe';
 import { Website } from '../../../../../../logic/services/websites/website';
 import { Notif } from '../../../../../../logic/services/global/notif';
 type state = 'sefaresh' | 'setting';

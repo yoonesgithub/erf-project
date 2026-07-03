@@ -1,0 +1,14 @@
+<div  class="w-100 gp-8px flex bg-dark-50 position-relative justify-between items-center pad-8px border-solid border-1px border-prime-border rounded-8px">
+    <button type="button" (click)="remove.emit()" style="transform: translate(-12%, -35%);" class="bg-transparent position-absolute top-0 start-0">
+        <i class="pi pi-times-circle text-red" ></i>
+    </button>
+    <div class="d-flex gp-8px w-100 min-w-0 ">
+        <img class="flex-shrink-0" src="media/svg/dashboard/file.svg" alt="">
+        <div class="flex flex-column w-100 min-w-0 justify-between pad-t-3px">
+            <p [pTooltip]="file().name" tooltipPosition="bottom" positionTop="-20" class="m-0 f-s-12px w-100 text-nowrap  overflow-hidden">
+                 {{file().name}}
+            </p>
+            <p class="m-0 f-s-10px text-blue-1 w-100 overflow-hidden">{{file().size | mb}}</p>
+        </div>
+    </div>
+</div>

@@ -39,29 +39,29 @@
             </p-floatlabel>
         </div>
         <div class="d-flex align-items-center margin-t-20px gp-10px">
-            <p class="m-0 f-s-12px text-dark-gray flex-shrink-0">اطلاعات امنیتی</p>
-            <div class="w-100 h-1px bg-gray-8 rounded-pill" ></div>
+            <p class="m-0 f-s-12px text-blue-1 flex-shrink-0">اطلاعات امنیتی</p>
+            <div class="w-100 h-1px bg-blue-1 rounded-pill" ></div>
         </div>
         <form [formGroup]="changePasswordForm" class="password-cnt gp-30px" >
               <p-floatlabel style="max-width: 18.9rem;" class="position-relative w-100" variant="on">
                  <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
                 <i  [appTogglePassword]="currentPassInput" class="text-dark-gray pi pi-eye-slash pointer hover-text-blue-1 te-100"></i>
                 </div>
-                <input formControlName="currentPassword" #currentPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <input type="password" formControlName="currentPassword" #currentPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
                 <label class="f-s-12px" >رمز عبور فعلی</label>
             </p-floatlabel>
               <p-floatlabel style="max-width: 18.9rem;" class="position-relative w-100" variant="on">
                  <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
                 <i  [appTogglePassword]="newPassInput" class="text-dark-gray pi pi-eye-slash pointer hover-text-blue-1 te-100"></i>
                 </div>
-                <input formControlName="newPassword" #newPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <input type="password" formControlName="newPassword" #newPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
                 <label class="f-s-12px" >رمز عبور جدید</label>
             </p-floatlabel>
               <p-floatlabel style="max-width: 18.9rem;" class="position-relative w-100" variant="on">
                  <div class="position-absolute start-0 h-100 d-flex align-items-center top-50 translate-middle-y pad-l-12px">
                 <i  [appTogglePassword]="tekrarnewPassInput" class="text-dark-gray pi pi-eye-slash pointer hover-text-blue-1 te-100"></i>
                 </div>
-                <input formControlName="confirmNewPassword" #tekrarnewPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
+                <input type="password" formControlName="confirmNewPassword" #tekrarnewPassInput class="w-100 f-s-12px h-50px px-3" pInputText autocomplete="off" />
                 <label class="f-s-12px" >تکرار رمزعبور جدید</label>
             </p-floatlabel>
             <button (click)="changePassword()" [disabled]="changePasswordForm.invalid || changePasswordLoading()" class="h-50px w-100 border-solid border-1px border-blue-1 text-blue-1 f-s-12px rounded-8px bg-transparent" style="max-width: 11rem;" >
